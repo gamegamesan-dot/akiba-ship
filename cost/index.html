@@ -326,10 +326,10 @@ footer a{color:var(--air-blue)}
 <p>That depends on your country and what's in the box. Personal goods below your country's duty-free threshold usually clear without a charge. We declare contents honestly on the customs form — under-declaring is what gets parcels seized.</p>
 
 <h3>Do I need to prepay US import duty?</h3>
-<p>For parcels to the United States, it depends on the declared value. Personal gifts and documents up to about US$100 are exempt. Between roughly US$100 and US$800, the import duty is prepaid before we mail it — it is not in the price above, and we handle it with you. Above about US$800 there is nothing to prepay here; the recipient in the US is billed for the duty when the parcel arrives. As a guide, the prepaid amount is about the declared value × 13.74% + ¥562 (12.5% duty, plus a customs handling charge of a fixed ¥562 + 1.24% of the value): a ¥5,000 declared value comes to about ¥1,249, and ¥10,000 about ¥1,936. Because of the fixed ¥562, one small item sent on its own costs proportionally more, so combining several items in one parcel lowers the cost per item. (Last confirmed 2026-09-05.)</p>
+<p>Yes. Every US-bound parcel worth up to US$2,500 must be registered and have its duty prepaid before mailing. We do this for you through Zonos, Japan Post's partner. It is not in the price above. For figures, games and controllers the duty is usually about 12.5% of the item value; bags, clothing and some other items can be much higher. Zonos also charges a fee of roughly ¥300–¥600 per parcel, so combining several items in one parcel lowers the cost per item. We tell you the exact amount at drop-off. Over US$2,500, the recipient pays the duty on arrival. (Japan Post notice of 2026-10-14; last confirmed 2026-12-01.)</p>
 
 <h3>What can't be shipped?</h3>
-<p>Lithium batteries on their own, aerosols, alcohol above 24%, and anything flammable. Devices with a battery sealed inside, like a camera or a handheld console, are fine.</p>
+<p>Loose lithium batteries, power banks, aerosols, perfume and other alcohol-based items, lighters and anything flammable, food (rules vary by country), counterfeit goods, and anything sealed that we cannot inspect. Devices with a battery sealed inside, like a camera or a handheld console, are fine.</p>
 
 <h3>Why does the price jump at certain weights?</h3>
 <p id="faqJump">Japan Post charges in fixed weight steps, so a parcel at 1,010 g costs the same as one at 1,100 g. Past 2 kg packed (or 90 cm in total size) a box no longer qualifies as a small packet and goes by EMS, which is where the biggest jump happens. If you're just over a step, trimming a little packing can drop you back down.</p>
@@ -337,7 +337,7 @@ footer a{color:var(--air-blue)}
 <a class="cta" href="../">
   <span class="kicker">Hands full in Akihabara?</span>
   <span class="big">Drop your shopping with us. We'll send it home.</span>
-  <span class="small">Same-day drop-off · English, 中文, 한국어 · See how it works →</span>
+  <span class="small">By appointment, 9:00–12:00 &amp; 13:00–21:00 · English, 中文, 한국어 · See how it works →</span>
 </a>
 
 <footer>
@@ -464,8 +464,7 @@ function drawInternational(code, contents){
   $('svcTag').textContent = 'COMPARE';
   $('feeNote').textContent =
     `The price includes a ${yen(base)} service fee for packing, the box, padding, the customs form and the shipping label. `
-    + `Billed on packed weight ${packed} g (your ${(contents/1000).toFixed(2)} kg plus protective packing).`
-    + ` A box up to 100 size is included. Larger boxes are charged at cost (¥300–¥800).`;
+    + `Billed on packed weight ${packed} g (your ${(contents/1000).toFixed(2)} kg plus protective packing).`;
 
   const sh=$('sizeHint');
   if(size){
@@ -491,9 +490,9 @@ function drawInternational(code, contents){
   if(c.code==='US'){
     duty.hidden=false;
     duty.innerHTML='<b>Shipping to the United States:</b> Import duty is prepaid before mailing and is '
-      +'<b>not included in this estimate</b>, whichever way the box is sent (small packet or EMS) — parcels under about US$100 are exempt, and above about US$800 '
-      +'the recipient pays on arrival instead. As a rough guide it is the declared value × 13.74% + ¥562, '
-      +'so combining items in one parcel lowers the per-item cost. See the FAQ below for the full breakdown.';
+      +'<b>not included in this estimate</b>, whichever way the box is sent (small packet or EMS). Every parcel up to US$2,500 needs it; '
+      +'we do it for you through Zonos. For figures, games and controllers it is usually about 12.5% of the item value, plus a Zonos fee of roughly ¥300–¥600 per parcel. '
+      +'Over US$2,500 the recipient pays on arrival instead. See the FAQ below for details.';
   } else {
     duty.hidden=true; duty.innerHTML='';
   }
@@ -519,8 +518,7 @@ function drawDomestic(code, contents){
   $('svcTag').textContent = 'WITHIN JAPAN';
   $('feeNote').textContent =
     `Domestic delivery to your hotel in Japan via ${q.courier}. ${yen(q.base)} is an estimate — the final price `
-    + `depends on region and box size. Limit: ${R.DOMESTIC.maxSizeCm} cm (3 sides total) and ${R.DOMESTIC.maxKg} kg.`
-    + ` Boxes up to 100 size are included; larger boxes cost ¥300–¥800.`;
+    + `depends on region and box size. Limit: ${R.DOMESTIC.maxSizeCm} cm (3 sides total) and ${R.DOMESTIC.maxKg} kg.`;
 
   const sh=$('sizeHint');
   if(size){
@@ -557,7 +555,7 @@ draw();
     {"@type":"Question","name":"How long does it take to ship from Japan to the USA?",
      "acceptedAnswer":{"@type":"Answer","text":"A small packet (up to 2 kg packed and 90 cm in total) takes 6 to 13 days. EMS, used for anything bigger or heavier, takes 4 to 7 days. Both are trackable."}},
     {"@type":"Question","name":"Do I need to prepay US import duty on a parcel from Japan?",
-     "acceptedAnswer":{"@type":"Answer","text":"For parcels to the United States it depends on the declared value. Personal gifts and documents up to about US$100 are exempt. Between roughly US$100 and US$800 the import duty is prepaid before mailing and is not included in the shipping price. Above about US$800 nothing is prepaid in Japan; the US recipient is billed for the duty when the parcel arrives. As a guide the prepaid amount is about the declared value × 13.74% + 562 yen (12.5% duty plus a customs handling charge of 562 yen fixed + 1.24% of the value): a 5,000 yen value comes to about 1,249 yen and 10,000 yen about 1,936 yen. Because of the fixed 562 yen, combining several items in one parcel lowers the cost per item. Last confirmed 2026-09-05."}},
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. Every US-bound parcel worth up to US$2,500 must be registered and have its import duty prepaid before mailing, through Zonos, Japan Post's partner. The duty is not included in the shipping price. For figures, games and controllers it is usually about 12.5% of the item value; bags, clothing and some other items can be much higher. Zonos also charges a fee of roughly 300 to 600 yen per parcel. Over US$2,500, the recipient pays the duty on arrival. Last confirmed 2026-12-01."}},
     {"@type":"Question","name":"How big can one box be when shipping from Japan by EMS?",
      "acceptedAnswer":{"@type":"Answer","text":"By EMS one box can be up to 1.5 m on its longest side and 3 m in length plus girth, and up to 30 kg. A few countries have tighter limits, for example 2.75 m length plus girth for the United States. Bigger hauls are split into more boxes."}},
     {"@type":"Question","name":"Will I pay import duty on a parcel from Japan?",
