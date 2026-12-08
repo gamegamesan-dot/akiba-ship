@@ -309,7 +309,7 @@ footer a{color:var(--air-blue)}
 </table>
 
 <h2>Delivering within Japan</h2>
-<p>Staying a few more nights? We can forward your Akihabara shopping to your next hotel inside Japan by <b>Yu-Pack (ゆうパック)</b>, from <span class="mono">¥1,980</span> <em>(estimate)</em>. Size up to 170&nbsp;cm (3 sides total) and 25&nbsp;kg. Pick <b>“Hotel in Tokyo”</b> or <b>“Hotel elsewhere in Japan”</b> at the top of the calculator above — no customs paperwork, no import duty.</p>
+<p>Staying a few more nights? We can forward your Akihabara shopping to your next hotel inside Japan by <b>Yu-Pack (ゆうパック)</b>, for <span class="mono">¥1,950</span> + postage (varies by size and destination). Size up to 170&nbsp;cm (3 sides total) and 25&nbsp;kg. Pick <b>“Hotel in Tokyo”</b> or <b>“Hotel elsewhere in Japan”</b> at the top of the calculator above — no customs paperwork, no import duty.</p>
 
 <h2>Questions people ask</h2>
 
@@ -500,7 +500,7 @@ function drawInternational(code, contents){
 
 function drawDomestic(code, contents){
   const size = readDims();
-  const q = R.domesticQuote(code, contents, size || {});   // {base,days,courier,available,over,packed}
+  const q = R.domesticQuote(code, contents, size || {});   // {fee,days,courier,available,over,packed}（国内は送料の金額を出さない）
   const packed = q.packed;
 
   let html='';
@@ -510,15 +510,15 @@ function drawDomestic(code, contents){
   } else {
     html = `<div class="svc-row best"><span class="k">Hotel delivery`
       + `<span class="official">${q.courier}</span>`
-      + `<span class="days">Arrives ${q.days} · estimate</span></span>`
-      + `<span class="v mono">${yen(q.base)}〜</span></div>`;
+      + `<span class="days">Arrives ${q.days}</span></span>`
+      + `<span class="v mono">${yen(q.fee)} + postage</span></div>`;
   }
   $('cmp').innerHTML = html;
 
   $('svcTag').textContent = 'WITHIN JAPAN';
   $('feeNote').textContent =
-    `Domestic delivery to your hotel in Japan via ${q.courier}. ${yen(q.base)} is an estimate — the final price `
-    + `depends on region and box size. Limit: ${R.DOMESTIC.maxSizeCm} cm (3 sides total) and ${R.DOMESTIC.maxKg} kg.`;
+    `Domestic delivery to your hotel in Japan via ${q.courier}: ${yen(q.fee)} + postage (varies by size and destination). `
+    + `Limit: ${R.DOMESTIC.maxSizeCm} cm (3 sides total) and ${R.DOMESTIC.maxKg} kg.`;
 
   const sh=$('sizeHint');
   if(size){
@@ -561,7 +561,7 @@ draw();
     {"@type":"Question","name":"Will I pay import duty on a parcel from Japan?",
      "acceptedAnswer":{"@type":"Answer","text":"It depends on your country and the contents. Personal goods below your country's duty-free threshold usually clear without a charge. Contents are declared honestly on the customs form."}},
     {"@type":"Question","name":"Can you deliver my shopping to my hotel in Japan?",
-     "acceptedAnswer":{"@type":"Answer","text":"Yes. We can forward your Akihabara shopping to your next hotel within Japan by Yu-Pack, from about 1,980 yen (estimate). Size up to 170 cm (3 sides total) and 25 kg. No customs paperwork or import duty applies to domestic delivery."}}
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. We can forward your Akihabara shopping to your next hotel within Japan by Yu-Pack, for 1,950 yen plus postage (varies by size and destination). Size up to 170 cm (3 sides total) and 25 kg. No customs paperwork or import duty applies to domestic delivery."}}
   ]
 }
 </script>

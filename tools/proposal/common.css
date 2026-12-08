@@ -20,7 +20,7 @@ body{
   font-family:'Archivo','BIZ UDGothic','Yu Gothic','Meiryo','Hiragino Sans',system-ui,sans-serif;
   font-size:11px; line-height:1.55; -webkit-print-color-adjust:exact; print-color-adjust:exact;
 }
-.mono{font-family:'Space Mono',ui-monospace,monospace}
+.mono{font-family:'Space Mono','BIZ UDGothic',ui-monospace,monospace}
 
 /* 1シート = A4 1ページ */
 .sheet{
@@ -42,28 +42,29 @@ body{
 
 /* ヘッダ行 */
 .head{ display:flex; justify-content:space-between; align-items:baseline;
-  font-size:10px; color:var(--ink-2); margin:6px 0 14px; }
+  font-size:10px; color:var(--ink-2); margin:6px 0 10px; }
 .head .co{ font-weight:700; color:var(--ink); }
 
 /* 見出し */
-h1{ font-size:27px; line-height:1.2; font-weight:900; letter-spacing:-.01em; margin:0 0 8px; }
+/* 2026-12 文を差し替えて長くなったので、A4 1枚に収まるよう見出し・余白を少し詰めた。 */
+h1{ font-size:22px; line-height:1.25; font-weight:900; letter-spacing:-.01em; margin:0 0 8px; }
 .sub{ font-size:15px; font-weight:700; color:var(--air-red); margin:0 0 4px; }
 
-.sec{ font-size:14px; font-weight:800; color:var(--air-blue); margin:16px 0 7px; }
+.sec{ font-size:14px; font-weight:800; color:var(--air-blue); margin:12px 0 6px; }
 .sec .no{ color:var(--air-blue); }
 
-p{ margin:0 0 9px; color:var(--ink); }
+p{ margin:0 0 7px; color:var(--ink); }
 p.lead{ color:var(--ink); }
 
 /* 淡青ハイライト枠（左ネイビー罫） */
 .hlbox{ background:var(--stamp); border-left:4px solid var(--air-blue);
-  border-radius:2px; padding:12px 16px; margin:12px 0 14px; }
+  border-radius:2px; padding:9px 14px; margin:9px 0 10px; }
 .hlbox .t{ font-weight:800; font-size:12px; color:var(--ink); margin:0 0 5px; }
 .hlbox p{ margin:0; font-size:10.5px; color:var(--ink-2); }
 
 /* STEP 3列 */
 .steps{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin:4px 0 10px; }
-.step{ border:1px solid var(--rule); border-radius:2px; padding:11px 13px; }
+.step{ border:1px solid var(--rule); border-radius:2px; padding:9px 12px; }
 .step .n{ font-size:9px; letter-spacing:.16em; font-weight:700; color:var(--air-red); }
 .step .h{ font-size:13px; font-weight:800; margin:5px 0 4px; }
 .step p{ margin:0; font-size:10px; color:var(--ink-2); }
@@ -72,9 +73,9 @@ p.lead{ color:var(--ink); }
 
 /* 料金テーブル */
 .fee{ width:100%; border-collapse:collapse; margin:2px 0 4px; }
-.fee td{ padding:7px 4px; border-bottom:1px solid var(--rule); vertical-align:top; }
+.fee td{ padding:5px 4px; border-bottom:1px solid var(--rule); vertical-align:top; }
 .fee td.k{ width:30%; font-weight:800; color:var(--ink); }
-.fee td.v{ width:16%; font-weight:800; font-family:'Space Mono',monospace; white-space:nowrap; padding-right:10px; }
+.fee td.v{ width:16%; font-weight:800; font-family:'Space Mono','BIZ UDGothic',monospace; white-space:nowrap; padding-right:10px; }
 .fee td.d{ color:var(--ink-2); font-size:10.5px; }
 .fee tr.hi td{ background:var(--hi); }
 .fee tr.hi td.k, .fee tr.hi td.v{ color:var(--air-red); }
@@ -96,3 +97,4 @@ p.lead{ color:var(--ink); }
 .foot .l div, .foot .r div{ margin-top:2px; }
 .foot .r{ text-align:right; }
 .foot a{ color:var(--air-blue); text-decoration:none; }
+.body p a{ color:var(--air-blue); text-decoration:none; }

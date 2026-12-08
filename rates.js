@@ -34,7 +34,6 @@
     PACK_MIN_ADD: 200,   //   重い荷ほど厚い箱が要るため1.3倍。軽量品の非現実化を防ぐ下限200g
     freeDays: 3,
     perDay: 200,
-    HOTEL_BASE: 1980,
     // ===== 米国あての輸入の費用（Zonos の前払い）の目安 =====
     // 申告額 × rate ＋ fixed。合計には入れない（米国を選んだときだけ、合計の下に別の行で出す）。
     // 実測 2026-09-05（cost/ と同じ値）。重さ・送り方では変わらない。
@@ -92,7 +91,7 @@
 
     // 国内配送（ホテル配送）。ゾーン/サイズ基準/上限重量は国際とは別体系。
     // ゆうパック（[公式] 3辺合計170cm以下・25kgまで／25〜30kgは重量ゆうパック。確認日2026-08-08）。
-    // HOTEL_BASE は仮値・画面では「概算(estimate)」と明示する。
+    // 国内は送料の金額を出さない（2026-12）。表示は「¥1,950＋送料（サイズと届け先で変わります）」。国内の送料の表はまだ持たない。
     DOMESTIC: {
       courier: 'Yu-Pack (ゆうパック)',
       maxSizeCm: 170,   // 3辺（縦+横+高さ）の合計
@@ -251,7 +250,7 @@
     if (sum3 != null && sum3 > R.DOMESTIC.maxSizeCm) over.push('over ' + R.DOMESTIC.maxSizeCm + ' cm (3-side total)');
     return {
       code: opt.code, nameEn: opt.nameEn, days: opt.days, courier: R.DOMESTIC.courier,
-      base: R.HOTEL_BASE, estimate: true, packed: packed,
+      fee: R.handling, postage: null, packed: packed,
       available: over.length === 0, over: over
     };
   };

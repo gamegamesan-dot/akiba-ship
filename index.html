@@ -18,6 +18,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP","Noto Sans TC","Noto Sans SC","Noto Sans KR",sans-serif;
   font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
 .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.num .note{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP","Noto Sans TC","Noto Sans SC","Noto Sans KR",sans-serif;font-weight:400}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
 
 /* language bar */
@@ -140,7 +141,7 @@ footer a.footlink{color:#aeb4bd;text-decoration:underline;text-underline-offset:
     <div class="card">
       <table>
         <tr><td data-i18n="ship_intl"></td><td class="r num" id="priceIntl">—</td></tr>
-        <tr><td data-i18n="ship_hotel"></td><td class="r num" id="priceHotel">—</td></tr>
+        <tr><td data-i18n="ship_hotel"></td><td class="r num" id="priceHotel" style="white-space:normal">—</td></tr>
       </table>
       <p class="small" style="margin:8px 0 0" data-i18n="ship_note"></p>
     </div>
@@ -359,7 +360,7 @@ en:{
  lede:"Boxed figures, model kits, a whole shopping haul — drop it all off in Akihabara. We pack it into one sturdy box, handle the customs paperwork and ship it home.",
  heroPriceLink:"See the price for your box →",
  trackRef:"Referred by ", trackCounter:"Show this at our counter",
- ship_h:"Two ways to send it home", ship_intl:"International shipping", ship_hotel:"Hotel delivery (within Japan)",
+ ship_h:"Two ways to send it home", ship_intl:"International shipping", ship_hotel:"Hotel delivery (within Japan)", hotel_price:"{fee} + postage", hotel_price_note:"(varies by size and destination)",
  ship_note:"Often less hassle than paying your airline for an extra checked bag — and nothing to drag to the airport. Small parcels are welcome too, and we can forward your shopping to your next hotel in Japan. Prices are starting points.",
  how_h:"How it works",
  where_h:"Where to drop off", where_lead:"Between Akihabara and Okachimachi — a few minutes' walk north of Electric Town.", where_st1:"Suehirocho Station (Ginza Line)", where_m1:"4 min walk", where_st2:"Naka-Okachimachi Station (Hibiya Line)", where_m2:"6 min walk", where_st3:"Okachimachi Station (JR)", where_m3:"7 min walk", where_st4:"Akihabara Station (JR)", where_m4:"8 min walk", where_note:"Our drop-off point is a private residence, so we send the exact address (building and room) by email once your booking is confirmed — just like Airbnb. The map shows the approximate area only.",
@@ -401,7 +402,7 @@ en:{
  lede:"盒裝公仔、模型、整袋戰利品——全部在秋葉原交給我們。我們裝成一個堅固的紙箱，處理報關文件後寄到你家。",
  heroPriceLink:"查看你的箱子要多少錢 →",
  trackRef:"介紹來源 ", trackCounter:"請在櫃檯出示此畫面",
- ship_h:"兩種寄回家的方式", ship_intl:"國際寄送", ship_hotel:"飯店配送（日本國內）",
+ ship_h:"兩種寄回家的方式", ship_intl:"國際寄送", ship_hotel:"飯店配送（日本國內）", hotel_price:"{fee}＋運費", hotel_price_note:"（依尺寸與寄送地點而異）",
  ship_note:"比起向航空公司加購託運行李，通常更省事——也不用拖著大箱子去機場。小件包裹同樣歡迎，也可以轉送到你在日本的下一間飯店。顯示為起始價。",
  how_h:"服務流程",
  where_h:"交件地點", where_lead:"位於秋葉原與御徒町之間，從電器街往北步行幾分鐘即可到達。", where_st1:"末廣町站（銀座線）", where_m1:"步行 4 分鐘", where_st2:"仲御徒町站（日比谷線）", where_m2:"步行 6 分鐘", where_st3:"御徒町站（JR）", where_m3:"步行 7 分鐘", where_st4:"秋葉原站（JR）", where_m4:"步行 8 分鐘", where_note:"交件地點為私人住宅，因此預約確認後才會以電子郵件告知詳細地址（大樓名稱與房號），與 Airbnb 相同。地圖僅顯示大致範圍。",
@@ -443,7 +444,7 @@ en:{
  lede:"盒装手办、模型、整袋战利品——全部在秋叶原交给我们。我们装成一个结实的纸箱，处理报关文件后寄到你家。",
  heroPriceLink:"查看你的箱子要多少钱 →",
  trackRef:"介绍来源 ", trackCounter:"请在柜台出示此画面",
- ship_h:"两种寄回家的方式", ship_intl:"国际寄送", ship_hotel:"酒店配送（日本国内）",
+ ship_h:"两种寄回家的方式", ship_intl:"国际寄送", ship_hotel:"酒店配送（日本国内）", hotel_price:"{fee}＋运费", hotel_price_note:"（因尺寸和寄送地点而异）",
  ship_note:"比起向航空公司加购托运行李，通常更省事——也不用拖着大箱子去机场。小件包裹同样欢迎，也可以转送到你在日本的下一家酒店。显示为起始价。",
  how_h:"服务流程",
  where_h:"交件地点", where_lead:"位于秋叶原与御徒町之间，从电器街往北步行几分钟即可到达。", where_st1:"末广町站（银座线）", where_m1:"步行 4 分钟", where_st2:"仲御徒町站（日比谷线）", where_m2:"步行 6 分钟", where_st3:"御徒町站（JR）", where_m3:"步行 7 分钟", where_st4:"秋叶原站（JR）", where_m4:"步行 8 分钟", where_note:"交件地点为私人住宅，因此预约确认后才会通过电子邮件告知详细地址（楼名和房号），与 Airbnb 相同。地图仅显示大致范围。",
@@ -485,7 +486,7 @@ ko:{
  lede:"박스 피규어, 프라모델, 쇼핑한 물건 전부 — 아키하바라에서 맡겨 주세요. 튼튼한 박스 하나로 포장하고 통관 서류까지 처리해 집으로 보내드립니다.",
  heroPriceLink:"내 박스 요금 보기 →",
  trackRef:"추천인 ", trackCounter:"카운터에서 이 화면을 보여주세요",
- ship_h:"집으로 보내는 두 가지 방법", ship_intl:"해외 배송", ship_hotel:"호텔 배송(일본 국내)",
+ ship_h:"집으로 보내는 두 가지 방법", ship_intl:"해외 배송", ship_hotel:"호텔 배송(일본 국내)", hotel_price:"{fee}＋배송비", hotel_price_note:"(크기와 배송지에 따라 다름)",
  ship_note:"항공사에 추가 위탁 수하물 요금을 내는 것보다 대개 간편하고, 큰 짐을 공항까지 끌고 갈 필요도 없습니다. 작은 소포도 받으며, 일본 내 다음 호텔로 보내 드릴 수도 있습니다. 표시는 시작 가격입니다.",
  how_h:"이용 방법",
  where_h:"맡기는 장소", where_lead:"아키하바라와 오카치마치 사이, 전자상가에서 북쪽으로 걸어서 몇 분 거리입니다.", where_st1:"스에히로초역 (긴자선)", where_m1:"도보 4분", where_st2:"나카오카치마치역 (히비야선)", where_m2:"도보 6분", where_st3:"오카치마치역 (JR)", where_m3:"도보 7분", where_st4:"아키하바라역 (JR)", where_m4:"도보 8분", where_note:"맡기는 장소가 개인 주택이라서, 정확한 주소(건물명·호실)는 예약이 확정된 뒤 이메일로 알려 드립니다(Airbnb와 같은 방식). 지도는 대략적인 위치만 보여 줍니다.",
@@ -527,7 +528,7 @@ ja:{
  lede:"箱入りフィギュア、プラモデル、買い込んだ荷物をまるごと。秋葉原で預けていただければ、丈夫な箱ひとつにまとめ、通関書類を作ってご自宅までお送りします。",
  heroPriceLink:"箱の大きさで料金を見る →",
  trackRef:"紹介元 ", trackCounter:"受付でこの画面をご提示ください",
- ship_h:"2つの送り方", ship_intl:"海外発送", ship_hotel:"ホテル配送（日本国内）",
+ ship_h:"2つの送り方", ship_intl:"海外発送", ship_hotel:"ホテル配送（日本国内）", hotel_price:"{fee}＋送料", hotel_price_note:"（サイズと届け先で変わります）",
  ship_note:"航空会社に追加の預け荷物の料金を払うより手間がかからないことが多く、大きな荷物を空港まで運ぶ必要もありません。小さな荷物もお受けしますし、日本国内の次のホテルへお届けすることもできます。表示は最低料金です。",
  how_h:"ご利用の流れ",
  where_h:"お預かりの場所", where_lead:"秋葉原と御徒町のあいだ、電気街から北へ歩いて数分のところです。", where_st1:"末広町駅（銀座線）", where_m1:"徒歩4分", where_st2:"仲御徒町駅（日比谷線）", where_m2:"徒歩6分", where_st3:"御徒町駅（JR）", where_m3:"徒歩7分", where_st4:"秋葉原駅（JR）", where_m4:"徒歩8分", where_note:"受付は個人の住まいのため、正確な住所（建物名・部屋番号）は予約が確定したあとにメールでお知らせします（Airbnb と同じ方式です）。地図はおおよその場所だけを示しています。",
@@ -591,10 +592,11 @@ function applyLang(L){
   });
   $("noList").innerHTML = t.no.map(function(x){return "<span>"+x+"</span>";}).join("");
   $("bizName").textContent = CONFIG.bizName;
-  // 2つの送り方の「〜」表記（海外は米国0.5kgの最低額、国内はHOTEL_BASE）
+  // 2つの送り方の表記（海外は米国0.5kgの最低額。国内は金額を出さず「¥1,950＋送料（サイズと届け先で変わります）」）
   var fromIntl = R.handling + R.route(4,500,{},{country:"US"}).postage;
   $("priceIntl").textContent  = "¥"+fromIntl.toLocaleString()+"〜";
-  $("priceHotel").textContent = "¥"+R.HOTEL_BASE.toLocaleString()+"〜";
+  $("priceHotel").innerHTML = t.hotel_price.replace("{fee}", "¥"+R.handling.toLocaleString())
+    + '<span class="small note">'+t.hotel_price_note+'</span>';
   document.querySelectorAll("#langs button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang")===L);
   });

@@ -99,13 +99,12 @@ LP と `cost/` の金額には**入れていない**（小形包装物でも EMS
 |---|---|
 | `handling` / `freeDays` / `perDay` | 取扱手数料（¥1,950・梱包と箱を含む）・無料保管日数・超過分の1日保管料 |
 | `PACK_RATIO` / `PACK_MIN_ADD` | 課金重量 = `max(中身×1.3, 中身+200g)` |
-| `HOTEL_BASE` | 国内ホテル配送の基本料金（LP「2つの送り方」に表示） |
 | `airPacketRates`（100g刻み） | 小形包装物（〜2kg）に使う送料表（国際エアパケットの表。旧称：国際eパケットライト／2026-06-01改称） |
 | `smallSize` | 小形包装物の大きさ（3辺の合計 90cm・いちばん長い辺 60cm） |
 | `emsRates` / `emsSteps` | EMS の送料表（500g〜30kg・公式の全42段） |
 | `emsSize` / `emsSizeByCountry` / `emsMaxKgByCountry` | EMS の大きさ・重さの上限（基本と、国ごとの違い） |
 | `SERVICES` | 各サービスの表示名（`label`主表示 ＋ `officialName`副表記）。**表示名の唯一の正・HTMLにハードコードしない** |
-| `COUNTRIES` / `DOMESTIC` | 仕向国テーブル（地帯・フォームの国名）／ 国内ホテル配送（ゆうパック 170cm・25kg・`HOTEL_BASE`概算） |
+| `COUNTRIES` / `DOMESTIC` | 仕向国テーブル（地帯・フォームの国名）／ 国内ホテル配送（ゆうパック 170cm・25kg。料金は送料の金額を出さず「¥1,950＋送料（サイズと届け先で変わります）」） |
 | `quoteAll()` / `route()` / `fitsSize()` / `emsLimit()` / `domesticQuote()` | 2つの送り方の見積り・送り方の決定・大きさの判定・EMS の上限・国内見積 |
 
 - 送料は日本郵便公式（EMS は**確認日 2026-11-23**、小形包装物の表は取得日 2026-08-07。出典URLは上の表と `rates.js` 冒頭コメント）。値上げ時はここを差し替え。
