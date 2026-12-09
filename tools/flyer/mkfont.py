@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """Subset Noto Sans CJK (CFF/OTF) and convert to glyf TTF for ReportLab."""
-import os
+import os, sys
 from fontTools.ttLib import TTFont, TTCollection, newTable
 from fontTools.subset import Subsetter, Options
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 
-TEXT = open('/home/claude/flyer_chars.txt', encoding='utf-8').read()
+# 作業用フォルダ（gen_flyer.py が渡す。無ければ今までの /home/claude）
+WORK = sys.argv[1] if len(sys.argv) > 1 else '/home/claude'
+TEXT = open(os.path.join(WORK, 'flyer_chars.txt'), encoding='utf-8').read()
 CHARS = ''.join(sorted(set(TEXT)))
 print('unique chars:', len(CHARS))
 
@@ -14,7 +16,7 @@ SRC = {
     'reg': '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
     'bold': '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
 }
-os.makedirs('/home/claude/fonts', exist_ok=True)
+os.makedirs(os.path.join(WORK, 'fonts'), exist_ok=True)
 
 
 def pick_jp(path):
@@ -79,6 +81,6 @@ for key, path in SRC.items():
     sub.populate(text=CHARS)
     sub.subset(f)
     f = otf_to_ttf(f)
-    out = f'/home/claude/fonts/NotoCJK-{key}.ttf'
+    out = os.path.join(WORK, 'fonts', f'NotoCJK-{key}.ttf')
     f.save(out)
     print('saved', out, os.path.getsize(out) // 1024, 'KB')
