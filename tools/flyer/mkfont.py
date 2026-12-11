@@ -15,6 +15,8 @@ print('unique chars:', len(CHARS))
 SRC = {
     'reg': '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
     'bold': '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
+    # 見出し用の極太（2026-12-11 片面のチラシ）。無い環境では作らない（gen_flyer.py は太字で代わりにする）。
+    'black': '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc',
 }
 os.makedirs(os.path.join(WORK, 'fonts'), exist_ok=True)
 
@@ -22,7 +24,9 @@ os.makedirs(os.path.join(WORK, 'fonts'), exist_ok=True)
 def pick_jp(path):
     coll = TTCollection(path, lazy=False)
     for f in coll.fonts:
-        if f['name'].getDebugName(1) == 'Noto Sans CJK JP':
+        # Black は名前の1が 'Noto Sans CJK JP Black' なので、16（ファミリー名）を先に見る。
+        n = f['name']
+        if (n.getDebugName(16) or n.getDebugName(1)) == 'Noto Sans CJK JP':
             return f
     raise SystemExit('JP face not found in ' + path)
 
@@ -70,6 +74,9 @@ def otf_to_ttf(font, tolerance=1.0):
 
 
 for key, path in SRC.items():
+    if key == 'black' and not os.path.exists(path):
+        print('skip black (not found):', path)
+        continue
     f = pick_jp(path)
     opts = Options()
     opts.glyph_names = True
