@@ -23,6 +23,21 @@ python gen_flyer.py --code CF01 --a4
 - `--outdir` … 出力先（既定はリポジトリの `assets/print`）。ファイル名は**コードだけ**（`flyer-<コード>.pdf`・`flyer-<コード>-a4.pdf`）。
 - `--work` … 作業用フォルダ（フォントの切り出し・QR の画像。空なら一時フォルダ）。
 
+## 新しい番号のチラシを作ったら
+
+新しい番号のチラシを作ったら、**`--a4` 付きで作り**、**同じ名前の `-preview.png` も作る**こと。
+提携店ページ（`partner/?s=<コード>`）は、`flyer-<コード>-a4.pdf` があるとそのお店専用の表示に切り替わり、
+見本の画像に `flyer-<コード>-preview.png` を使います（無いと汎用の見本のまま）。
+
+```bash
+python gen_flyer.py --code HT02 --a4
+# 見本の画像（幅 800px）
+cd ../../assets/print
+pdftoppm -png -singlefile -scale-to-x 800 -scale-to-y -1 flyer-HT02.pdf flyer-HT02-preview
+```
+
+汎用（番号なし）の見本は `flyer-a6.pdf` → `flyer-a6-preview.png`（提携店ページのふつうの表示で使う）。
+
 ## コード規則（先頭2文字＝業種）
 
 | 接頭 | 業種 |
