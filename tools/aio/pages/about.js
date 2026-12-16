@@ -41,6 +41,7 @@ module.exports = {
 <li>We are not a customs broker, and we do not give tax advice.</li>
 <li>We do not mark up postage. You pay what Japan Post charges.</li>
 <li>We do not collect from hotels. Drop-off is at our address, by appointment.</li>
+<li>We do not provide compensation of our own for loss or damage in the post. The parcel is sent in your name, so Japan Post's compensation rules apply. The <a href="${h.link('faq/')}">FAQ</a> explains what they cover.</li>
 <li>We do not ship anything the post refuses, such as loose batteries, aerosols or perfume. The list is in <a href="${h.link('guides/what-you-cannot-ship-from-japan/')}">what you can't mail home from Japan</a>.</li>
 </ul>
 

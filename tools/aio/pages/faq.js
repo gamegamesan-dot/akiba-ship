@@ -50,6 +50,10 @@ module.exports = {
           a: `By EMS one box can weigh up to ${base.maxKg} kg, with the longest side up to ${m(base.len)} and length plus girth up to ${m(base.girth)} (${m(us.girth)} for the United States). A few countries have tighter limits. A bigger haul is split into two or more boxes. A single item that is over the limit cannot go.` },
         { q: 'Whose name goes on the customs form?',
           a: `Yours. The parcel is sent in your name as the sender, and we prepare the paperwork. We are not a customs broker and do not give tax advice.` },
+        /* 補償：お客様の名義で送るので、郵送中の紛失・破損は日本郵便の補償の決まりによる（当社独自の補償はしない。2026-12-16 梶さんの方針）。
+           書いてあるのは「郵送中」のことだけ。金額は日本郵便「EMS 損害賠償制度」（確認 2026-12-16）。変わったらここを直す。 */
+        { q: 'What happens if my parcel is lost or damaged in the post?',
+          a: `Your parcel travels as a Japan Post item in your own name, so compensation follows Japan Post's rules for the service used, and the claim is yours to make as the sender. We do not provide compensation of our own for loss or damage in the post. EMS covers actual loss up to ¥20,000 at no extra charge, and up to ¥2,000,000 if a higher value is declared when the parcel is posted, at ¥50 for each extra ¥20,000. Small packets are tracked, but they are not on Japan Post's list of items covered by its compensation scheme. If a parcel arrives damaged, report it straight away to the post office that delivered it, and keep the box and the packing.` },
         { q: 'Can I bring shopping from several stores?',
           a: `Yes. Bring it all together and we pack it into one box, or more than one if it is over the size or weight limit.` },
         { q: 'Do I need to speak Japanese?',
@@ -59,7 +63,11 @@ module.exports = {
         { q: 'How do I ask a question?',
           a: `Email ${h.mail}. We usually reply within a day.` }
       ],
-      related: ['guides/get-shopping-home-from-japan/', 'guides/ship-anime-figures-from-japan/', 'guides/ship-from-japan-to-usa-customs-duty/', 'about/']
+      related: ['guides/get-shopping-home-from-japan/', 'guides/ship-anime-figures-from-japan/', 'guides/ship-from-japan-to-usa-customs-duty/', 'about/'],
+      sources: [
+        { t: 'Japan Post: EMS compensation for loss or damage (in Japanese)', u: 'https://www.post.japanpost.jp/int/ems/service/damage.html' },
+        { t: 'Japan Post: compensation scheme for international mail (in Japanese)', u: 'https://www.post.japanpost.jp/int/service/damage.html' }
+      ]
     };
   }
 };
