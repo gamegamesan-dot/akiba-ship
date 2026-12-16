@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+/* ============================================================
+   Omakase Ship — 作ったページの確認（node tools/aio/check.js）
+   ・構造化データ（JSON-LD）が読めるか
+   ・サイト内のリンクが切れていないか
+   ・LP の HTML に入れた英語が、I18N.en と同じか／5言語のキーがそろっているか
+   ・金額が rates.js と合っているか（LP の説明文・料金ページの表）
+   ・sitemap.xml に全ページが入っているか
+   問題があれば一覧を出して、終了コード 1 で終わる。
+   ============================================================ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const ROOT = path.resolve(__dirname, '..', '..');
+const R = require(path.join(ROOT, 'rates.js'));
+const SITE = require('./site.js');
+const DEFS = require('./pages/index.js');
+const yen = n => '¥' + Math.round(n).toLocaleString('en-US');
+const errs = [], warns = [];
+const E = m => errs.push(m), W = m => warns.push(m);
+const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+
+const pages = [''].concat(DEFS.map(d => d.path)).concat(['cost/', 'partner/', 'en/']);
+const generated = DEFS.map(d => d.path);
+const titles = {};
+
+pages.forEach(p => {
+  const file = p + 'index.html';
+  if (!fs.existsSync(path.join(ROOT, file))) return E(file + ' がない');
+  const html = read(file);
+  const isGen = generated.indexOf(p) >= 0;
+
+  /* 構造化データ */
+  (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []).forEach(b => {
+    try { JSON.parse(b.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '')); }
+    catch (e) { E(file + ' の JSON-LD が読めない: ' + e.message); }
+  });
+  if ((isGen || p === '') && html.indexOf('application/ld+json') < 0) E(file + ' に JSON-LD がない');
+
+  /* サイト内リンク */
+  const re = /(?:href|src)="([^"#?][^"]*)"/g; let m;
+  while ((m = re.exec(html))) {
+    const u = m[1];
+    if (/^(https?:|mailto:|data:|tel:)/.test(u)) { if (/^http:/.test(u)) W(file + ' に http のリンク: ' + u); continue; }
+    if (u.indexOf('${') >= 0) continue;                       // スクリプトの中の文字列
+    const clean = u.split('#')[0].split('?')[0];
+    let target = path.normalize(path.join(ROOT, p, clean));
+    if (clean.slice(-1) === '/' || clean === '.' || clean === '..') target = path.join(target, 'index.html');
+    if (!fs.existsSync(target)) E(file + ' のリンク切れ: ' + u);
+  }
+
+  if (isGen) {
+    ['undefined', 'NaN', '${', '[object', 'null</'].forEach(bad => { if (html.indexOf(bad) >= 0) E(file + ' に「' + bad + '」が残っている'); });
+    if ((html.match(/<h1[ >]/g) || []).length !== 1) E(file + ' の h1 が1つではない');
+    const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+    if (titles[t]) E('タイトルが同じ: ' + file + ' と ' + titles[t]); titles[t] = file;
+    const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+    if (d.length < 70 || d.length > 260) W(file + ' の説明文の長さ: ' + d.length + '字');
+    if (html.indexOf('rel="canonical" href="' + SITE.base + p + '"') < 0) E(file + ' の canonical が違う');
+    /* 使わないと決めた言い方 */
+    [/唯一/, /\bthe only (service|company|shop|place)\b/i, /Japanese-only/i].forEach(r => { if (r.test(html)) E(file + ' に使わない言い方: ' + r); });
+    if (/—/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) W(file + ' に — （全角ダッシュ）がある');
+  }
+});
+
+/* LP：HTML に入れた英語が I18N.en と同じか／5言語のキー */
+(function () {
+  const html = read('index.html');
+  const a = html.indexOf('var I18N = {'), b = html.indexOf('\n};', a);
+  const I18N = vm.runInNewContext('(' + html.slice(a + 'var I18N = '.length, b + 2) + ')');
+  const en = I18N.en, keys = Object.keys(en).sort().join(',');
+  Object.keys(I18N).forEach(L => {
+    const k = Object.keys(I18N[L]).sort().join(',');
+    if (k !== keys) {
+      const miss = Object.keys(en).filter(x => !(x in I18N[L])), extra = Object.keys(I18N[L]).filter(x => !(x in en));
+      E('I18N.' + L + ' のキーが en と違う（無い: ' + miss.join(' ') + ' ／余分: ' + extra.join(' ') + '）');
+    }
+  });
+  const re = /<([a-z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g; let m, n = 0;
+  while ((m = re.exec(html))) { n++; if (m[3] !== en[m[2]]) E('LP の HTML の英語が I18N.en と違う: ' + m[2] + '（node tools/aio/build.js を実行）'); }
+  if (n < 30) E('LP の data-i18n が少なすぎる（' + n + '）');
+  const price = yen(R.handling + R.route(4, 500, {}, { country: 'US' }).postage) + '〜';
+  if (html.indexOf('id="priceIntl">' + price + '<') < 0) E('LP の「' + price + '」が rates.js と合わない');
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  if (desc.indexOf(yen(R.handling)) < 0) E('LP の説明文のサービス料が rates.js（' + yen(R.handling) + '）と合わない');
+  if (en.s1b.indexOf(SITE.hours) < 0) E('site.js の受付時間が LP（s1b）と違う');
+  if (en.s1b.indexOf(yen(R.handling)) < 0) E('LP（s1b）のサービス料が rates.js と違う');
+  if (html.indexOf('AIO:HEAD:START') < 0 || html.indexOf('AIO:GUIDES:START') < 0) E('LP の目印（AIO:…）がない');
+})();
+
+/* 料金ページの表が rates.js と合っているか（README の決まり） */
+(function () {
+  const html = read('cost/index.html');
+  [['US', 'United States'], ['GB', 'United Kingdom'], ['SG', 'Singapore'], ['TW', 'Taiwan']].forEach(c => {
+    const row = (html.match(new RegExp('<tr><td>' + c[1] + '[^<]*</td>(.*?)</tr>')) || [])[1] || '';
+    const got = (row.match(/<td class="n">([\d,]+)<\/td>/g) || []).map(x => x.replace(/\D/g, ''));
+    const want = [500, 1000, 2000, 3000, 5000, 10000].map(g => String(R.handling + R.route(R.country(c[0]).zone, g, {}, { country: c[0] }).postage));
+    if (got.join(',') !== want.join(',')) E('cost/ の表（' + c[1] + '）が rates.js と違う: ' + got.join(',') + ' ≠ ' + want.join(','));
+  });
+})();
+
+/* 共有用の画像 */
+if (!fs.existsSync(path.join(ROOT, 'assets', 'og.jpg'))) E('assets/og.jpg がない（og:image の画像）');
+
+/* sitemap.xml */
+(function () {
+  const xml = read('sitemap.xml');
+  const locs = (xml.match(/<loc>([^<]+)<\/loc>/g) || []).map(x => x.replace(/<\/?loc>/g, ''));
+  locs.forEach(u => {
+    if (u.indexOf(SITE.base) !== 0) return E('sitemap.xml に外のURL: ' + u);
+    if (!fs.existsSync(path.join(ROOT, u.slice(SITE.base.length), 'index.html'))) E('sitemap.xml のページがない: ' + u);
+  });
+  [''].concat(generated, ['cost/']).forEach(p => { if (locs.indexOf(SITE.base + p) < 0) E('sitemap.xml に入っていない: ' + p); });
+})();
+
+warns.forEach(w => console.log('注意  ' + w));
+if (errs.length) { errs.forEach(e => console.log('NG    ' + e)); console.log('\n' + errs.length + ' 件の問題があります'); process.exit(1); }
+console.log('OK：' + pages.length + ' ページ、リンク・構造化データ・金額・sitemap を確認しました（注意 ' + warns.length + ' 件）');

@@ -20,6 +20,30 @@
 | `qr_print.png` | チラシ・POP印刷用(940×1024px) |
 | `qr_web.png` | SNS・画面表示用(376×409px) |
 | `make_qr.py` | QR再生成スクリプト |
+| `guides/`・`faq/`・`about/` | 検索・AI検索向けの英語ページ（**`tools/aio/build.js` が作る。直接は直さない**） |
+| `tools/aio/` | 上のページを作る仕組み（`pages/*.js` が元の文章、`build.js` で作成、`check.js` で確認） |
+| `assets/guide.css`・`assets/og.jpg` | 上のページのデザイン／SNS で共有したときに出る画像 |
+| `sitemap.xml` | 全ページの一覧（`build.js` が作る）。Search Console と Bing Webmaster Tools に登録する |
+
+## 検索・AI検索向けのページ（`tools/aio/`）
+
+2026-12-16 に追加。旅行者が実際に検索・質問する内容ごとに、英語の静的ページを1枚ずつ持つ。
+
+```bash
+node tools/aio/build.js   # ページ・sitemap.xml・LP の該当部分を作り直す
+node tools/aio/check.js   # リンク切れ・構造化データ・金額・sitemap を確かめる
+```
+
+- **文章を直すとき**は `tools/aio/pages/*.js` を直して `build.js`。`guides/` などの HTML は直接直さない（次の作成で上書きされる）。
+- **金額は手で打たない。** `build.js` が `rates.js` から計算して入れる。`rates.js` を変えたら `build.js` を実行する。
+- **LP（`index.html`）の英語の文（`I18N.en`）を変えたときも `build.js` を実行する。**
+  JavaScript を動かさないクローラー（ChatGPT・Claude・Perplexity など）にも読めるよう、英語の本文を HTML に直接入れているため。
+  開いた人には今までどおり JavaScript が選んだ言語を出す（英語以外のときは、言語が決まるまで文字を隠して英語が一瞬見えるのを防ぐ）。
+- LP の `<!-- AIO:HEAD:START -->`〜`END`（canonical・OGP・構造化データ）と `<!-- AIO:GUIDES:START -->`〜`END`（ガイドへのリンク）は `build.js` が書く。
+- 制度（米国の関税・免税・電池）や航空会社の料金が変わったら、該当の `pages/*.js` と `site.js` の更新日を直す。各ファイルの先頭に出典と確認日を書いてある。
+- 一般向けのページなので **eBay・Play Japan の名前は出さない**（2026-12-03 の決定）。「唯一」という言い方もしない（`check.js` が止める）。
+- `robots.txt` は置いていない。GitHub Pages のプロジェクトサイトでは、クローラーが読むのはドメイン直下（`gamegamesan-dot.github.io/robots.txt`）だけで、
+  このリポジトリに置いても読まれないため。直下に `robots.txt` が無い今は、すべてのクローラーが許可されている状態。
 
 ## 公開する前に必ず変更するもの（連絡先）
 

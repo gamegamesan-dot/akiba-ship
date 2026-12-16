@@ -3,9 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Omakase Ship — Travel Japan hands-free</title>
-<meta name="description" content="Figures and boxes too big for your suitcase? Drop them off in Akihabara — we pack them into one box, handle the customs form and ship it home.">
+<title>Ship Your Akihabara Shopping Home | Packing &amp; International Shipping from Tokyo – Omakase Ship</title>
+<meta name="description" content="Drop off your figures, games and souvenirs near Akihabara Station in Tokyo. We pack them into one box, do the customs label and post it home by Japan Post. ¥1,950 service fee plus postage at cost. By appointment.">
+<!-- AIO:HEAD:START（tools/aio/build.js が作る。手で直さない） -->
+<link rel="canonical" href="https://gamegamesan-dot.github.io/akiba-ship/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omakase Ship">
+<meta property="og:title" content="Ship Your Akihabara Shopping Home | Packing &amp; International Shipping from Tokyo – Omakase Ship">
+<meta property="og:description" content="Drop off your figures, games and souvenirs near Akihabara Station in Tokyo. We pack them into one box, do the customs label and post it home by Japan Post. ¥1,950 service fee plus postage at cost. By appointment.">
+<meta property="og:url" content="https://gamegamesan-dot.github.io/akiba-ship/">
+<meta property="og:image" content="https://gamegamesan-dot.github.io/akiba-ship/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gamegamesan-dot.github.io/akiba-ship/#website","url":"https://gamegamesan-dot.github.io/akiba-ship/","name":"Omakase Ship","inLanguage":"en","publisher":{"@id":"https://gamegamesan-dot.github.io/akiba-ship/#org"}},{"@type":"Organization","@id":"https://gamegamesan-dot.github.io/akiba-ship/#org","name":"Omakase Ship","legalName":"Ocean Trading Co., Ltd.","url":"https://gamegamesan-dot.github.io/akiba-ship/","email":"gamegamesan@gmail.com","sameAs":["https://x.com/Omakase_ship"],"address":{"@type":"PostalAddress","addressRegion":"Tokyo","addressCountry":"JP"}},{"@type":"Service","@id":"https://gamegamesan-dot.github.io/akiba-ship/#service","name":"Packing and international shipping for travelers in Akihabara, Tokyo","serviceType":"Packing and international shipping","provider":{"@id":"https://gamegamesan-dot.github.io/akiba-ship/#org"},"url":"https://gamegamesan-dot.github.io/akiba-ship/","areaServed":{"@type":"Place","name":"Akihabara, Tokyo, Japan"},"description":"Boxed figures, model kits, a whole shopping haul — drop it all off in Akihabara. We pack it into one sturdy box, handle the customs paperwork and ship it home. Drop-off by appointment, 9:00–12:00 and 13:00–21:00. Parcels go by Japan Post (small packet or EMS) or to your next hotel in Japan.","offers":{"@type":"Offer","price":"1950","priceCurrency":"JPY","url":"https://gamegamesan-dot.github.io/akiba-ship/cost/","description":"Service fee per parcel, any box size: packing, the box, padding and the customs label. Postage is charged at cost. Storage is free for 3 days, then ¥200 per day."},"availableChannel":{"@type":"ServiceChannel","name":"Booking form","serviceUrl":"https://docs.google.com/forms/d/e/1FAIpQLSeJqHE1Zn3QOHQhHUtQnI4l_mDOnMgi03iKkbGV1g6y1o3V2w/viewform"}}]}</script>
+<!-- AIO:HEAD:END -->
 <meta name="theme-color" content="#16181d">
+<script>
+/* 検索・AI のクローラー向けに、英語の本文を HTML に直接入れてある（tools/aio/build.js）。
+   英語以外で開いた人にその英語が一瞬見えないよう、言語が決まるまで文字を隠す。
+   下の applyLang() が外す。万一動かなくても 1.5 秒で必ず外す。 */
+(function(){try{
+  var f=new URLSearchParams(location.search).get("lang"), n=(navigator.language||"en").toLowerCase();
+  var other = f ? (f!=="en") : (n.indexOf("zh")===0||n.indexOf("ko")===0||n.indexOf("ja")===0);
+  if(other){ var d=document.documentElement; d.className+=" i18n-wait";
+    setTimeout(function(){ d.className=d.className.replace(" i18n-wait",""); },1500); }
+}catch(e){}})();
+</script>
 <style>
 :root{
   --ink:#16181d; --ink2:#41454e; --mute:#7b8089;
@@ -104,7 +126,12 @@ footer a.footlink{color:#aeb4bd;text-decoration:underline;text-underline-offset:
 .wmap .mt{font:600 11px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:var(--ink)}
 .wmap .sm{font-size:9.5px}.wmap .b{font-weight:800}.wmap .red{fill:var(--red)}.wmap .mute{fill:var(--mute)}
 .wst td{padding:7px 0}
-[data-i18n]{}
+.i18n-wait [data-i18n],.i18n-wait [data-i18n-opt],.i18n-wait #noList,.i18n-wait #priceHotel{visibility:hidden}
+/* ガイドへのリンク（本文の最後） */
+.guides a{display:block;padding:10px 0;border-bottom:1px solid #eeeae1;font-size:14.5px;font-weight:700;color:var(--navy);text-decoration:none;line-height:1.45}
+.guides a:first-child{padding-top:0}
+.guides a:last-child{border-bottom:0;padding-bottom:0}
+footer .footlinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px}
 </style>
 </head>
 <body>
@@ -127,44 +154,44 @@ footer a.footlink{color:#aeb4bd;text-decoration:underline;text-underline-offset:
       <span class="bmain">OMAKASE SHIP</span>
     </div>
     <div class="kicker">AKIHABARA · TOKYO</div>
-    <h1 data-i18n="h1"></h1>
-    <p class="lede" data-i18n="lede"></p>
-    <a class="btn book herobook" id="btnBookHero" href="#" target="_blank" rel="noopener" data-i18n="btn_book"></a>
-    <a class="herolink" href="./cost/" data-i18n="heroPriceLink"></a>
+    <h1 data-i18n="h1">Too big for your suitcase? Ship it home.</h1>
+    <p class="lede" data-i18n="lede">Boxed figures, model kits, a whole shopping haul — drop it all off in Akihabara. We pack it into one sturdy box, handle the customs paperwork and ship it home.</p>
+    <a class="btn book herobook" id="btnBookHero" href="https://docs.google.com/forms/d/e/1FAIpQLSeJqHE1Zn3QOHQhHUtQnI4l_mDOnMgi03iKkbGV1g6y1o3V2w/viewform" target="_blank" rel="noopener" data-i18n="btn_book">Book a drop-off</a>
+    <a class="herolink" href="./cost/" data-i18n="heroPriceLink">See the price for your box →</a>
   </div>
 </header>
 
 <div class="wrap">
 
   <section>
-    <h2 data-i18n="ship_h"></h2>
+    <h2 data-i18n="ship_h">Two ways to send it home</h2>
     <div class="card">
       <table>
-        <tr><td data-i18n="ship_intl"></td><td class="r num" id="priceIntl">—</td></tr>
-        <tr><td data-i18n="ship_hotel"></td><td class="r num" id="priceHotel" style="white-space:normal">—</td></tr>
+        <tr><td data-i18n="ship_intl">International shipping</td><td class="r num" id="priceIntl">¥4,410〜</td></tr>
+        <tr><td data-i18n="ship_hotel">Hotel delivery (within Japan)</td><td class="r num" id="priceHotel" style="white-space:normal">¥1,950 + postage<span class="small note">(varies by size and destination)</span></td></tr>
       </table>
-      <p class="small" style="margin:8px 0 0" data-i18n="ship_note"></p>
+      <p class="small" style="margin:8px 0 0" data-i18n="ship_note">Often less hassle than paying your airline for an extra checked bag — and nothing to drag to the airport. Small parcels are welcome too, and we can forward your shopping to your next hotel in Japan. Prices are starting points.</p>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="how_h"></h2>
+    <h2 data-i18n="how_h">How it works</h2>
     <div class="card">
       <div class="step"><div class="stepno">1</div><div>
-        <h3 data-i18n="s1t"></h3><p data-i18n="s1b"></p></div></div>
+        <h3 data-i18n="s1t">Book a drop-off</h3><p data-i18n="s1b">Fill in a short form with your destination and the size of your haul. We email you the drop-off address and a link to prepay the ¥1,950 service fee; your slot is confirmed once it is paid. Drop-off hours: 9:00–12:00 and 13:00–21:00, by appointment.</p></div></div>
       <div class="step"><div class="stepno">2</div><div>
-        <h3 data-i18n="s2t"></h3><p data-i18n="s2b"></p></div></div>
+        <h3 data-i18n="s2t">Hand over your bags</h3><p data-i18n="s2b">Bring them to us near Akihabara at your booked time. We weigh everything, tell you the exact postage and you pay it at drop-off. Then we check and repack everything properly.</p></div></div>
       <div class="step"><div class="stepno">3</div><div>
-        <h3 data-i18n="s3t"></h3><p data-i18n="s3b"></p></div></div>
+        <h3 data-i18n="s3t">We do the paperwork</h3><p data-i18n="s3b">Japan Post no longer accepts handwritten customs labels. Every item has to be entered online, with its value, before the parcel is accepted. We do it for you, in your name, correctly.</p></div></div>
       <div class="step"><div class="stepno">4</div><div>
-        <h3 data-i18n="s4t"></h3><p data-i18n="s4b"></p></div></div>
+        <h3 data-i18n="s4t">Choose your ship date</h3><p data-i18n="s4b">Leave it with us and travel light. Tell us when to send — we post it and give you the tracking number.</p></div></div>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="where_h"></h2>
+    <h2 data-i18n="where_h">Where to drop off</h2>
     <div class="card where">
-      <p class="wlead" data-i18n="where_lead"></p>
+      <p class="wlead" data-i18n="where_lead">Between Akihabara and Okachimachi — a few minutes' walk north of Electric Town.</p>
       <svg class="wmap" viewBox="0 0 320 210" role="img" aria-label="Map">
         <rect x="0" y="0" width="320" height="210" rx="4" fill="var(--mapbg)"/>
         <line x1="92" y1="0" x2="92" y2="210" stroke="var(--maproad)" stroke-width="7"/>
@@ -182,34 +209,34 @@ footer a.footlink{color:#aeb4bd;text-decoration:underline;text-underline-offset:
         <text x="170" y="160" text-anchor="middle" class="mt sm mute">Electric Town ↓</text>
       </svg>
       <table class="wst">
-        <tr><td data-i18n="where_st1"></td><td class="r" data-i18n="where_m1"></td></tr>
-        <tr><td data-i18n="where_st2"></td><td class="r" data-i18n="where_m2"></td></tr>
-        <tr><td data-i18n="where_st3"></td><td class="r" data-i18n="where_m3"></td></tr>
-        <tr><td data-i18n="where_st4"></td><td class="r" data-i18n="where_m4"></td></tr>
+        <tr><td data-i18n="where_st1">Suehirocho Station (Ginza Line)</td><td class="r" data-i18n="where_m1">4 min walk</td></tr>
+        <tr><td data-i18n="where_st2">Naka-Okachimachi Station (Hibiya Line)</td><td class="r" data-i18n="where_m2">6 min walk</td></tr>
+        <tr><td data-i18n="where_st3">Okachimachi Station (JR)</td><td class="r" data-i18n="where_m3">7 min walk</td></tr>
+        <tr><td data-i18n="where_st4">Akihabara Station (JR)</td><td class="r" data-i18n="where_m4">8 min walk</td></tr>
       </table>
-      <p class="small" style="margin:10px 0 0" data-i18n="where_note"></p>
+      <p class="small" style="margin:10px 0 0" data-i18n="where_note">Our drop-off point is a private residence, so we send the exact address (building and room) by email once your booking is confirmed — just like Airbnb. The map shows the approximate area only.</p>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="why_h"></h2>
+    <h2 data-i18n="why_h">Why not do it yourself</h2>
     <div class="card">
       <table>
-        <tr><td data-i18n="w1"></td></tr>
-        <tr><td data-i18n="w2"></td></tr>
-        <tr><td data-i18n="w3"></td></tr>
-        <tr><td data-i18n="w4"></td></tr>
+        <tr><td data-i18n="w1">Handwritten customs labels are no longer accepted. You need an account on Japan Post's online system, where you enter every item with its value and then print the label.</td></tr>
+        <tr><td data-i18n="w2">Since October 2026, every US-bound parcel worth up to US$2,500 must be registered and have its import duty prepaid through a separate service before it can be mailed.</td></tr>
+        <tr><td data-i18n="w3">A wrong item description or declared value can get your parcel returned or held at your own customs.</td></tr>
+        <tr><td data-i18n="w4">We ship internationally from Akihabara every single day. This is our normal work, not a favour.</td></tr>
       </table>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="quote_h"></h2>
+    <h2 data-i18n="quote_h">Estimate</h2>
     <div class="card">
-      <label class="f" data-i18n="q_dest"></label>
-      <select id="dest"><!-- rates.js の COUNTRIES から作る --></select>
+      <label class="f" data-i18n="q_dest">Where are we sending it?</label>
+      <select id="dest"><option value="US" selected>United States</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="GB">United Kingdom</option><option value="KR">South Korea</option><option value="TW">Taiwan</option><option value="HK">Hong Kong</option><option value="SG">Singapore</option><option value="MY">Malaysia</option><option value="PH">Philippines</option><option value="TH">Thailand</option><option value="CN">China</option><option value="FR">France</option><option value="DE">Germany</option><option value="IT">Italy</option><option value="ES">Spain</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="VN">Vietnam</option><option value="ID">Indonesia</option><option value="IN">India</option><option value="X3">Other country in Europe</option><option value="X2">Other country in Asia</option></select>
 
-      <label class="f" data-i18n="q_weight"></label>
+      <label class="f" data-i18n="q_weight">Roughly how heavy?</label>
       <select id="wt">
         <option value="500">～0.5 kg</option>
         <option value="1000">～1 kg</option>
@@ -224,14 +251,14 @@ footer a.footlink{color:#aeb4bd;text-decoration:underline;text-underline-offset:
         <option value="30000">～30 kg</option>
       </select>
 
-      <label class="f" data-i18n="q_size"></label>
+      <label class="f" data-i18n="q_size">How big is the box?</label>
       <select id="over90">
-        <option value="0" selected data-i18n-opt="size_small"></option>
-        <option value="1" data-i18n-opt="size_big"></option>
+        <option value="0" selected data-i18n-opt="size_small">Up to 90 cm (length + width + height)</option>
+        <option value="1" data-i18n-opt="size_big">Over 90 cm, or one side over 60 cm</option>
       </select>
       <p class="small" id="sizeNote" style="margin:6px 0 0"></p>
 
-      <label class="f" data-i18n="q_days"></label>
+      <label class="f" data-i18n="q_days">Days you want us to hold it</label>
       <select id="days">
         <option value="0" selected>0</option>
         <option value="3">3</option>
@@ -240,46 +267,61 @@ footer a.footlink{color:#aeb4bd;text-decoration:underline;text-underline-offset:
       </select>
 
       <div class="est">
-        <div class="lbl" data-i18n="q_est"></div>
+        <div class="lbl" data-i18n="q_est">ESTIMATED TOTAL</div>
         <div class="v num" id="estVal">—</div>
         <div class="sub" id="estSub"></div>
         <div class="sub duty" id="usDuty" hidden></div>
       </div>
 
-      <a class="btn book" id="btnBook" href="#" target="_blank" rel="noopener" data-i18n="btn_book"></a>
-      <p class="small" style="margin:8px 0 0" data-i18n="book_note"></p>
-      <div class="ask"><span data-i18n="q_ask"></span><br>
-        <a id="btnMail" href="#" data-i18n="btn_mail"></a>
-        <span class="mailAddr" id="mailAddr"></span>
-        <button type="button" class="copyBtn" id="btnCopy" data-i18n="btn_copy"></button>
+      <a class="btn book" id="btnBook" href="https://docs.google.com/forms/d/e/1FAIpQLSeJqHE1Zn3QOHQhHUtQnI4l_mDOnMgi03iKkbGV1g6y1o3V2w/viewform" target="_blank" rel="noopener" data-i18n="btn_book">Book a drop-off</a>
+      <p class="small" style="margin:8px 0 0" data-i18n="book_note">Opens a short Google Form with your choices filled in. We confirm the drop-off place and time by email.</p>
+      <div class="ask"><span data-i18n="q_ask">Questions first? Email us (we usually reply within a day):</span><br>
+        <a id="btnMail" href="mailto:gamegamesan@gmail.com" data-i18n="btn_mail">Email</a>
+        <span class="mailAddr" id="mailAddr">gamegamesan@gmail.com</span>
+        <button type="button" class="copyBtn" id="btnCopy" data-i18n="btn_copy">Copy address</button>
       </div>
-      <p class="small" style="margin-top:12px" data-i18n="q_note"></p>
+      <p class="small" style="margin-top:12px" data-i18n="q_note">Estimate only. The service fee covers packing, the box, padding and the customs form. Final price depends on actual weight and box size after packing. Postage is charged at cost — we do not mark it up.</p>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="tax_h"></h2>
+    <h2 data-i18n="tax_h">Please read first</h2>
     <div class="warn">
-      <h3 data-i18n="tax_t"></h3>
-      <p data-i18n="tax_b"></p>
+      <h3 data-i18n="tax_t">Shipping means no tax refund on those items</h3>
+      <p data-i18n="tax_b">From 1 November 2026 Japan refunds consumption tax only after customs confirms you are carrying the goods out at the airport. Anything you post home will not be with you at departure, so no refund on those items. Small or expensive things are usually worth carrying yourself; bulky, cheaper things are usually worth shipping. Ask us and we'll help you split it.</p>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="cant_h"></h2>
+    <h2 data-i18n="cant_h">What we cannot ship</h2>
     <div class="card">
-      <p class="small" style="margin:0 0 10px" data-i18n="cant_b"></p>
-      <div class="no" id="noList"></div>
+      <p class="small" style="margin:0 0 10px" data-i18n="cant_b">Postal and customs rules, not ours. If you are unsure, ask before you buy.</p>
+      <div class="no" id="noList"><span>Lithium batteries (loose)</span><span>Power banks</span><span>Aerosols</span><span>Perfume / alcohol-based</span><span>Lighters</span><span>Food (varies by country)</span><span>Counterfeit goods</span><span>Anything sealed we cannot inspect</span></div>
     </div>
   </section>
+
+  <!-- AIO:GUIDES:START（tools/aio/build.js が作る。手で直さない） -->
+  <section>
+    <h2 data-i18n="guides_h">Before you ship: guides</h2>
+    <div class="card guides">
+      <a href="./guides/get-shopping-home-from-japan/">Bought too much in Japan? Five ways to get it home, compared</a>
+      <a href="./guides/ship-anime-figures-from-japan/">How to ship anime figures home from Japan</a>
+      <a href="./guides/ship-from-japan-to-usa-customs-duty/">Shipping from Japan to the USA in 2026: duty is prepaid before you mail</a>
+      <a href="./guides/what-you-cannot-ship-from-japan/">What you can't mail home from Japan</a>
+      <a href="./guides/mail-parcel-from-japan-post-office/">How to mail a parcel home from a Japanese post office as a tourist</a>
+      <a href="./guides/japan-tax-free-refund-shipping/">Japan's tax-free refund and shipping: what you lose if you mail it home</a>
+      <a href="./faq/">Frequently asked questions</a>
+    </div>
+  </section>
+<!-- AIO:GUIDES:END -->
 
 </div>
 
 <footer>
   <div class="wrap">
     <div style="margin-bottom:8px"><b id="bizName">Omakase Ship</b></div>
-    <div data-i18n="foot"></div>
-    <div style="margin-top:10px"><a class="footlink" href="./partner/" data-i18n="partnerLink"></a></div>
+    <div data-i18n="foot">Operated by Ocean Trading Co., Ltd., a licensed second-hand dealer registered in Tokyo. Parcels are sent in your name as the sender. We are not a customs broker and do not provide tax advice.</div>
+    <div class="footlinks"><a class="footlink" href="./faq/" data-i18n="foot_faq">FAQ</a><a class="footlink" href="./about/" data-i18n="foot_about">About us</a><a class="footlink" href="./partner/" data-i18n="partnerLink">For businesses →</a></div>
   </div>
 </footer>
 
@@ -366,10 +408,10 @@ en:{
  where_h:"Where to drop off", where_lead:"Between Akihabara and Okachimachi — a few minutes' walk north of Electric Town.", where_st1:"Suehirocho Station (Ginza Line)", where_m1:"4 min walk", where_st2:"Naka-Okachimachi Station (Hibiya Line)", where_m2:"6 min walk", where_st3:"Okachimachi Station (JR)", where_m3:"7 min walk", where_st4:"Akihabara Station (JR)", where_m4:"8 min walk", where_note:"Our drop-off point is a private residence, so we send the exact address (building and room) by email once your booking is confirmed — just like Airbnb. The map shows the approximate area only.",
  s1t:"Book a drop-off", s1b:"Fill in a short form with your destination and the size of your haul. We email you the drop-off address and a link to prepay the ¥1,950 service fee; your slot is confirmed once it is paid. Drop-off hours: 9:00–12:00 and 13:00–21:00, by appointment.",
  s2t:"Hand over your bags", s2b:"Bring them to us near Akihabara at your booked time. We weigh everything, tell you the exact postage and you pay it at drop-off. Then we check and repack everything properly.",
- s3t:"We do the paperwork", s3b:"Japan Post no longer accepts handwritten customs labels, and the online system is Japanese-only. We handle it, in your name, correctly.",
+ s3t:"We do the paperwork", s3b:"Japan Post no longer accepts handwritten customs labels. Every item has to be entered online, with its value, before the parcel is accepted. We do it for you, in your name, correctly.",
  s4t:"Choose your ship date", s4b:"Leave it with us and travel light. Tell us when to send — we post it and give you the tracking number.",
  why_h:"Why not do it yourself",
- w1:"Handwritten customs labels are no longer accepted. Everything must go through Japan Post's online system, which is in Japanese.",
+ w1:"Handwritten customs labels are no longer accepted. You need an account on Japan Post's online system, where you enter every item with its value and then print the label.",
  w2:"Since October 2026, every US-bound parcel worth up to US$2,500 must be registered and have its import duty prepaid through a separate service before it can be mailed.",
  w3:"A wrong item description or declared value can get your parcel returned or held at your own customs.",
  w4:"We ship internationally from Akihabara every single day. This is our normal work, not a favour.",
@@ -389,6 +431,7 @@ en:{
  cant_b:"Postal and customs rules, not ours. If you are unsure, ask before you buy.",
  foot:"Operated by Ocean Trading Co., Ltd., a licensed second-hand dealer registered in Tokyo. Parcels are sent in your name as the sender. We are not a customs broker and do not provide tax advice.",
  partnerLink:"For businesses →",
+ guides_h:"Before you ship: guides", foot_faq:"FAQ", foot_about:"About us",
  q_size:"How big is the box?",
  size_small:"Up to 90 cm (length + width + height)",
  size_big:"Over 90 cm, or one side over 60 cm",
@@ -408,10 +451,10 @@ en:{
  where_h:"交件地點", where_lead:"位於秋葉原與御徒町之間，從電器街往北步行幾分鐘即可到達。", where_st1:"末廣町站（銀座線）", where_m1:"步行 4 分鐘", where_st2:"仲御徒町站（日比谷線）", where_m2:"步行 6 分鐘", where_st3:"御徒町站（JR）", where_m3:"步行 7 分鐘", where_st4:"秋葉原站（JR）", where_m4:"步行 8 分鐘", where_note:"交件地點為私人住宅，因此預約確認後才會以電子郵件告知詳細地址（大樓名稱與房號），與 Airbnb 相同。地圖僅顯示大致範圍。",
  s1t:"預約交件", s1b:"填寫簡短表單（寄送國家與物品大小）。我們會以電子郵件寄上交件地址與 ¥1,950 服務費的付款連結，付款後預約即確定。收件時間：9:00–12:00、13:00–21:00（需預約）。",
  s2t:"把東西交給我們", s2b:"請在預約的時間帶到秋葉原附近的收件處。我們秤重後告知確切運費，請當場付款。之後我們會逐一確認並重新包裝。",
- s3t:"報關手續由我們處理", s3b:"日本郵局已不接受手寫報關單，線上系統只有日文。我們以你的名義正確填寫。",
+ s3t:"報關手續由我們處理", s3b:"日本郵局已不接受手寫報關單，寄送前必須在線上逐項登錄物品與金額。我們以你的名義正確填寫。",
  s4t:"自己決定寄出日", s4b:"東西放我們這裡，你輕鬆繼續玩。想寄的時候告訴我們，寄出後提供追蹤號碼。",
  why_h:"為什麼不自己寄就好",
- w1:"手寫報關單已全面停用，必須透過日本郵局的線上系統，而該系統只有日文介面。",
+ w1:"手寫報關單已全面停用。必須在日本郵局的線上系統註冊帳號，逐項輸入物品與金額，再列印標籤。",
  w2:"自2026年10月起，寄往美國、價值2,500美元以下的包裹，寄出前一律須透過另一個服務登錄並預繳關稅。",
  w3:"品名或申報金額寫錯，包裹可能被退回，或卡在你自己國家的海關。",
  w4:"我們每天都從秋葉原寄國際包裹。這是我們的日常工作，不是幫忙。",
@@ -431,6 +474,7 @@ en:{
  cant_b:"這是郵政與海關的規定。不確定的話，購買前請先問我們。",
  foot:"由東京都公安委員會許可之古物商 有限会社オーシャン貿易 營運。包裹以你本人為寄件人名義寄出。我們並非報關業者，也不提供稅務諮詢。",
  partnerLink:"商家合作洽詢 →",
+ guides_h:"寄送前必讀（英文指南）", foot_faq:"常見問題（英文）", foot_about:"關於我們（英文）",
  q_size:"箱子多大？",
  size_small:"長＋寬＋高 90 公分以內",
  size_big:"超過 90 公分，或單邊超過 60 公分",
@@ -450,10 +494,10 @@ en:{
  where_h:"交件地点", where_lead:"位于秋叶原与御徒町之间，从电器街往北步行几分钟即可到达。", where_st1:"末广町站（银座线）", where_m1:"步行 4 分钟", where_st2:"仲御徒町站（日比谷线）", where_m2:"步行 6 分钟", where_st3:"御徒町站（JR）", where_m3:"步行 7 分钟", where_st4:"秋叶原站（JR）", where_m4:"步行 8 分钟", where_note:"交件地点为私人住宅，因此预约确认后才会通过电子邮件告知详细地址（楼名和房号），与 Airbnb 相同。地图仅显示大致范围。",
  s1t:"预约交件", s1b:"填写简短表单（寄送国家与物品大小）。我们会通过电子邮件发送交件地址和 ¥1,950 服务费的付款链接，付款后预约即确定。收件时间：9:00–12:00、13:00–21:00（需预约）。",
  s2t:"把东西交给我们", s2b:"请在预约的时间带到秋叶原附近的收件处。我们称重后告知准确运费，请当场付款。之后我们会逐一确认并重新包装。",
- s3t:"报关手续由我们处理", s3b:"日本邮局已不接受手写报关单，线上系统只有日文。我们以你的名义正确填写。",
+ s3t:"报关手续由我们处理", s3b:"日本邮局已不接受手写报关单，寄送前必须在线上逐项登记物品与金额。我们以你的名义正确填写。",
  s4t:"自己决定寄出日", s4b:"东西放我们这里，你可以轻装继续玩。想寄时告诉我们，寄出后提供追踪号。",
  why_h:"为什么不自己寄",
- w1:"手写报关单已全面停用，必须通过日本邮局的线上系统，而该系统只有日文界面。",
+ w1:"手写报关单已全面停用。必须在日本邮局的线上系统注册账号，逐项输入物品与金额，再打印标签。",
  w2:"自2026年10月起，寄往美国、价值2,500美元以下的包裹，寄出前一律须通过另一个服务登记并预缴关税。",
  w3:"品名或申报金额写错，包裹可能被退回，或卡在你自己国家的海关。",
  w4:"我们每天都从秋叶原寄国际包裹。这是我们的日常工作。",
@@ -473,6 +517,7 @@ en:{
  cant_b:"这是邮政与海关的规定。不确定的话，购买前请先问我们。",
  foot:"由东京都公安委员会许可之古物商 有限会社オーシャン貿易 运营。包裹以你本人为寄件人名义寄出。我们并非报关业者，也不提供税务咨询。",
  partnerLink:"商家合作洽询 →",
+ guides_h:"寄送前必读（英文指南）", foot_faq:"常见问题（英文）", foot_about:"关于我们（英文）",
  q_size:"箱子多大？",
  size_small:"长＋宽＋高 90 厘米以内",
  size_big:"超过 90 厘米，或单边超过 60 厘米",
@@ -492,10 +537,10 @@ ko:{
  where_h:"맡기는 장소", where_lead:"아키하바라와 오카치마치 사이, 전자상가에서 북쪽으로 걸어서 몇 분 거리입니다.", where_st1:"스에히로초역 (긴자선)", where_m1:"도보 4분", where_st2:"나카오카치마치역 (히비야선)", where_m2:"도보 6분", where_st3:"오카치마치역 (JR)", where_m3:"도보 7분", where_st4:"아키하바라역 (JR)", where_m4:"도보 8분", where_note:"맡기는 장소가 개인 주택이라서, 정확한 주소(건물명·호실)는 예약이 확정된 뒤 이메일로 알려 드립니다(Airbnb와 같은 방식). 지도는 대략적인 위치만 보여 줍니다.",
  s1t:"맡기기 예약", s1b:"배송 국가와 짐의 크기를 짧은 양식에 입력해 주세요. 맡기실 주소와 서비스 요금 ¥1,950 결제 링크를 이메일로 보내 드리며, 결제가 끝나면 예약이 확정됩니다. 접수 시간: 9:00–12:00, 13:00–21:00(예약제).",
  s2t:"짐을 맡겨주세요", s2b:"예약하신 시간에 아키하바라 근처 접수처로 가져와 주세요. 무게를 재서 정확한 배송비를 알려 드리면 그 자리에서 결제해 주세요. 그다음 하나하나 확인 후 다시 포장합니다.",
- s3t:"통관 서류는 저희가", s3b:"일본우편은 손으로 쓴 통관 라벨을 더 이상 받지 않으며, 온라인 시스템은 일본어뿐입니다. 고객님 명의로 정확히 작성합니다.",
+ s3t:"통관 서류는 저희가", s3b:"일본우편은 손으로 쓴 통관 라벨을 더 이상 받지 않으며, 발송 전에 품목과 금액을 하나씩 온라인으로 등록해야 합니다. 고객님 명의로 정확히 작성합니다.",
  s4t:"발송일은 직접 결정", s4b:"맡겨두고 가볍게 여행하세요. 보낼 때 알려주시면 발송 후 운송장 번호를 드립니다.",
  why_h:"직접 하기 어려운 이유",
- w1:"손으로 쓴 통관 라벨은 폐지되었습니다. 일본우편 온라인 시스템을 써야 하는데 일본어로만 되어 있습니다.",
+ w1:"손으로 쓴 통관 라벨은 폐지되었습니다. 일본우편 온라인 시스템에 가입한 뒤 품목과 금액을 하나씩 입력하고 라벨을 출력해야 합니다.",
  w2:"2026년 10월부터 미국행 소포는 2,500달러 이하라면 모두, 발송 전에 별도 서비스로 등록하고 관세를 미리 내야 합니다.",
  w3:"품명이나 신고 금액이 틀리면 반송되거나 본국 세관에서 걸립니다.",
  w4:"저희는 매일 아키하바라에서 국제 배송을 합니다. 특별한 일이 아니라 일상 업무입니다.",
@@ -515,6 +560,7 @@ ko:{
  cant_b:"우편·세관 규정입니다. 확실하지 않으면 구매 전에 문의해 주세요.",
  foot:"도쿄도 공안위원회 허가 고물상 有限会社オーシャン貿易 가 운영합니다. 소포는 고객님 명의의 발송인으로 보내집니다. 관세사가 아니며 세무 상담은 제공하지 않습니다.",
  partnerLink:"제휴 매장 모집 →",
+ guides_h:"보내기 전에 읽어 보세요 (영어 가이드)", foot_faq:"자주 묻는 질문 (영어)", foot_about:"운영자 소개 (영어)",
  q_size:"박스 크기는?",
  size_small:"가로＋세로＋높이 90cm 이하",
  size_big:"90cm 초과, 또는 한 변이 60cm 초과",
@@ -534,10 +580,10 @@ ja:{
  where_h:"お預かりの場所", where_lead:"秋葉原と御徒町のあいだ、電気街から北へ歩いて数分のところです。", where_st1:"末広町駅（銀座線）", where_m1:"徒歩4分", where_st2:"仲御徒町駅（日比谷線）", where_m2:"徒歩6分", where_st3:"御徒町駅（JR）", where_m3:"徒歩7分", where_st4:"秋葉原駅（JR）", where_m4:"徒歩8分", where_note:"受付は個人の住まいのため、正確な住所（建物名・部屋番号）は予約が確定したあとにメールでお知らせします（Airbnb と同じ方式です）。地図はおおよその場所だけを示しています。",
  s1t:"預け入れを予約", s1b:"送り先の国と荷物の大きさを短いフォームに入れてください。預け入れ場所の住所と、サービス料 ¥1,950 の支払いリンクをメールでお送りします。お支払いで予約が確定します。受付時間は 9:00〜12:00 と 13:00〜21:00（予約制）です。",
  s2t:"荷物をお預けください", s2b:"予約した時間に、秋葉原近くの受付へお持ちください。重さを量って正確な送料をお伝えしますので、その場でお支払いください。そのあと中身を確認して梱包し直します。",
- s3t:"通関書類は当方で作成", s3b:"日本郵便は手書きラベルを受け付けておらず、オンラインシステムは日本語のみです。お客様名義で正確に作成します。",
+ s3t:"通関書類は当方で作成", s3b:"日本郵便は手書きラベルを受け付けておらず、発送前に品物と金額を1点ずつオンラインで登録する必要があります。お客様名義で正確に作成します。",
  s4t:"発送日はお客様が決定", s4b:"預けたまま身軽に観光できます。発送のご連絡をいただき次第、追跡番号をお伝えします。",
  why_h:"ご自身で送るのが難しい理由",
- w1:"手書きの通関ラベルは廃止されました。日本郵便のオンラインシステムが必須ですが、画面は日本語のみです。",
+ w1:"手書きの通関ラベルは廃止されました。日本郵便のオンラインシステムに登録し、品物と金額を1点ずつ入力して、ラベルを印刷する必要があります。",
  w2:"2026年10月から、米国宛ては2,500ドル以下の荷物すべてで、発送前に別のサービスでの登録と関税の前払いが必要です。",
  w3:"品名や申告価格を誤ると、返送されたり、ご自身の国の税関で止まったりします。",
  w4:"当方は毎日、秋葉原から国際発送を行っています。特別な作業ではなく日常業務です。",
@@ -557,6 +603,7 @@ ja:{
  cant_b:"郵便・税関の規定によるものです。ご不明な場合は購入前にご相談ください。",
  foot:"運営：有限会社オーシャン貿易（東京都公安委員会許可 古物商）。荷物はお客様ご本人を差出人として発送します。通関業者ではなく、税務に関する助言は行いません。",
  partnerLink:"提携をご検討の店舗様へ →",
+ guides_h:"発送の前に（英語のガイド）", foot_faq:"よくある質問（英語）", foot_about:"運営者について（英語）",
  q_size:"箱の大きさ",
  size_small:"縦＋横＋高さが 90cm 以下",
  size_big:"90cm を超える、またはいちばん長い辺が 60cm を超える",
@@ -601,6 +648,8 @@ function applyLang(L){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang")===L);
   });
   calc();
+  /* head で隠していた文字を出す（英語以外で開いたとき） */
+  document.documentElement.className = document.documentElement.className.replace(" i18n-wait","");
 }
 
 document.querySelectorAll("#langs button").forEach(function(b){
