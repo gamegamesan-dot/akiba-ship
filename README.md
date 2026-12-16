@@ -24,6 +24,7 @@
 | `tools/aio/` | 上のページを作る仕組み（`pages/*.js` が元の文章、`build.js` で作成、`check.js` で確認） |
 | `assets/guide.css`・`assets/og.jpg` | 上のページのデザイン／SNS で共有したときに出る画像 |
 | `sitemap.xml` | 全ページの一覧（`build.js` が作る）。Search Console と Bing Webmaster Tools に登録する |
+| `googlef934cb0ed391e0ae.html` | Google Search Console の所有権の確認用（2026-12-16 登録）。**消さない**（消すと確認が外れる） |
 
 ## 検索・AI検索向けのページ（`tools/aio/`）
 
