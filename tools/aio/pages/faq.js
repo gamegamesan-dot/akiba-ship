@@ -17,7 +17,7 @@ module.exports = {
       blurb: 'Booking, drop-off, prices, delivery times and limits.',
       faq: [
         { q: 'What is Omakase Ship?',
-          a: `A drop-off packing and shipping service for visitors, near Akihabara in Tokyo. You bring us your shopping. We pack it into one box, make the customs label in your name and post it home by Japan Post. We can also forward it to your next hotel in Japan.` },
+          a: `A drop-off packing and shipping service for visitors, near Akihabara in Tokyo. You bring us your shopping. We pack it into one box, make the customs label in your name and post it home by Japan Post, so you travel the rest of your trip hands-free. We can also forward it to your next hotel in Japan.` },
         { q: 'Where is the drop-off point?',
           a: `Between Akihabara and Okachimachi, a few minutes' walk north of Electric Town: ${stText}. The drop-off point is a private residence, so we email the exact address once your booking is confirmed.` },
         { q: 'When can I drop off?',
@@ -26,6 +26,10 @@ module.exports = {
           a: `Fill in the short <a href="${h.formUrl}" data-book target="_blank" rel="noopener">booking form</a> with your destination, the rough size of your shopping, and the day and time you want to come. We email you the drop-off address and a link to prepay the ${h.fee} service fee. Your slot is confirmed once the fee is paid.` },
         { q: 'How much does it cost?',
           a: `A ${h.fee} service fee per parcel, whatever the box size, plus Japan Post postage at cost. The fee covers packing, the box, padding and the customs label. For example, 1 kg of shopping costs ${h.total('US', 1000)} in total to the United States and ${h.total('GB', 1000)} to the UK, Canada or Australia. 5 kg costs ${h.total('US', 5000)} and ${h.total('GB', 5000)}. Parcels to the US also carry import duty. The <a href="${h.link('cost/')}">price calculator</a> gives the figure for your country and weight.` },
+        /* 預け荷物との比較。「2万円」「5kg くらいまで」は比較ページ（pages/compare.js）と同じ前提。
+           前提が今の料金と合わなくなると compare.js が作成を止めるので、そのときはここも直す。 */
+        { q: 'Is it cheaper than paying my airline for an extra checked bag?',
+          a: `To North America or Europe, up to about 5 kg of shopping costs about the same as an extra bag or less. To the United States it is ${h.total('US', 1000)} for 1 kg and ${h.total('US', 5000)} for 5 kg with us, against ¥20,000 for an extra bag checked in at a Japanese airport on ANA or JAL. A heavier haul costs less as a bag. The other difference is the carrying. A bag is yours to move to your hotel, to the airport and home from the airport. A shipped box leaves your hands at drop-off and is delivered to your address, so you travel the rest of your trip hands-free. Both are set out in <a href="${h.link('guides/get-shopping-home-from-japan/')}">five ways to get it home, compared</a>.` },
         { q: 'How is the postage worked out?',
           a: `We weigh your shopping at drop-off and tell you the exact postage, which you pay then. Postage follows the packed weight, about 1.3 times the weight of the contents. A box up to 2 kg packed and ${h.small.sum3} cm in length plus width plus height goes as a small packet. Anything bigger or heavier goes by EMS. We do not mark the postage up.` },
         { q: 'How long does delivery take?',

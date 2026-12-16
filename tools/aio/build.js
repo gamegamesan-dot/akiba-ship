@@ -65,6 +65,8 @@ function helpers(def) {
     total: (code, g) => yen(R.handling + quote(code, g).postage),
     /* お買い物の重さ g（梱包前）→ 送料だけ */
     ship: (code, g) => yen(quote(code, g).postage),
+    /* 数字のまま（円）。文章の前提（「5kg までは預け荷物とほぼ同じ」など）が今の料金でも正しいか、ページ側で確かめるのに使う */
+    num: { total: (code, g) => R.handling + quote(code, g).postage, ship: (code, g) => quote(code, g).postage },
     /* 梱包後の重さ */
     packedKg: g => (R.packedWeight(g) / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' kg',
     /* 自分で郵便局から送るとき（梱包後の重さ g・地帯 zone）の送料 */

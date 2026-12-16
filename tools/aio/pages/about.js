@@ -12,6 +12,7 @@ module.exports = {
     body: `
 <p>Omakase Ship is run by ${h.site.legal}, a Tokyo company licensed as a second-hand goods dealer. We have been based in Akihabara for 13 years, selling figures, games and other goods in Japan and overseas. Packing parcels for other countries and preparing the customs paperwork is something we do every day.</p>
 <p>"Omakase" (お任せ) is what you say in Japan when you leave the choice to the chef. Here it means you leave the packing and the paperwork to us.</p>
+<p>The idea is simple. Hand over what you bought, and spend the rest of your trip with your hands free. Your shopping is packed, posted and delivered to your address.</p>
 
 <h2>Company details</h2>
 <div class="tw"><table class="facts">

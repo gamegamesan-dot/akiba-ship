@@ -81,7 +81,7 @@ module.exports = {
 <p>The full list is in <a href="${h.link('guides/what-you-cannot-ship-from-japan/')}">what you can't mail home from Japan</a>.</p>
 
 <h2>You do not have to ship on the day you shop</h2>
-<p>If you use us, you can drop off early in your trip. We hold the box free for ${h.freeDays} days, then for ${h.perDay} a day, and post it on the date you pick, so it does not reach your door before you do.</p>
+<p>If you use us, you can drop off early in your trip and travel the rest of it without the boxes. We hold them free for ${h.freeDays} days, then for ${h.perDay} a day, and post them on the date you pick, so they do not reach your door before you do.</p>
 `,
       related: ['guides/get-shopping-home-from-japan/', 'guides/what-you-cannot-ship-from-japan/', 'guides/ship-from-japan-to-usa-customs-duty/', 'guides/japan-tax-free-refund-shipping/'],
       sources: [
