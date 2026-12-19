@@ -42,6 +42,7 @@ S = {'hook': 'SUITCASE FULL?', 'sub': 'Ship the rest home.',
      'c_h1': 'Japan Post no longer takes', 'c_h2': 'handwritten customs forms.', 'c_red': 'We do it for you, in your name.',
      'c1s': 'Scan the QR · pick a time', 'c2s': 'Near Akihabara · by appt.', 'c3s': 'Packed · customs · tracking',
      'c3t': 'We ship it', 'free': 'FREE', 'perk': 'Mt. Fuji guide ($8) with every booking',
+     'addtag': '+¥500', 'addtxt': 'Bought more? Add it to the same box before you fly',   # 追加の持ち込み（rates.js の addOn と同じ額）
      'i_pin2': 'Suehirocho Sta. 4 min', 'i_clock2': '9–12 · 13–21',
      'fnote': '点線＝切り取り線　／　中央の線＝山折り（印刷面が外側）　／　拡大縮小なし（100%）で印刷', 'fold': '山折り · Fold',
      'note': '点線で切り取り · Cut along the dashed lines　／　名刺サイズ 91×55mm × 10面・拡大縮小なし（100%）で印刷'}
@@ -428,7 +429,8 @@ def backC():
     cw = (W - 2 * M) / 3
     sz = 10.0*mm
     hb = top - fs * 0.92 - fs * 1.18 - 3.3*mm - 1.8
-    band_top = 3.9*mm + 3.4*mm + 5.0*mm
+    BAND_H = 4.6*mm; BAND_GAP = 0.9*mm            # 下の帯（追加の持ち込み・特典）は2本
+    band_top = 3.9*mm + 3.4*mm + 2 * BAND_H + BAND_GAP
     blk = 0.9*mm + sz + 1.9*mm + 5.4 + 2.5*mm + 1.8
     itop = hb - ((hb - band_top) - blk) / 2 - 0.9*mm
     steps = [(icon_phone, S['a1t'], S['c1s']), (icon_bag, S['a2t'], S['c2s']), (icon_box, S['c3t'], S['c3s'])]
@@ -450,19 +452,23 @@ def backC():
             c.setStrokeColor(RED); c.setLineWidth(0.8); c.setLineCap(1); c.setLineJoin(1)
             p = c.beginPath(); p.moveTo(ax - 0.7*mm, ay + 1.1*mm); p.lineTo(ax + 0.5*mm, ay); p.lineTo(ax - 0.7*mm, ay - 1.1*mm)
             c.drawPath(p, stroke=1, fill=0)
-    # 3. 特典（富士山ガイド無料）
-    bh = 5.0*mm
+    # 3. 追加の持ち込み（+¥500）と、特典（富士山ガイド無料）。帯を2本、下から 特典・追加の持ち込み の順に重ねる
+    bh = BAND_H
     by = 3.9*mm + 3.4*mm
-    tw = pdfmetrics.stringWidth(S['free'], 'NK', 6.2) + 2.6*mm
-    if A.eco:
-        c.setStrokeColor(RED); c.setLineWidth(0.5); c.roundRect(M, by, W - 2 * M, bh, 1.4*mm, stroke=1, fill=0)
-        c.setLineWidth(0.6); c.roundRect(M + 1.0*mm, by + 0.9*mm, tw, bh - 1.8*mm, 0.9*mm, stroke=1, fill=0)
-        text(M + 1.0*mm + tw / 2, by + bh / 2 - 6.2 * 0.36, S['free'], 'NK', 6.2, RED, anchor='c')
-    else:
-        c.setFillColor(HexColor('#FFF4CC')); c.roundRect(M, by, W - 2 * M, bh, 1.4*mm, stroke=0, fill=1)
-        c.setFillColor(RED); c.roundRect(M + 1.0*mm, by + 0.9*mm, tw, bh - 1.8*mm, 0.9*mm, stroke=0, fill=1)
-        text(M + 1.0*mm + tw / 2, by + bh / 2 - 6.2 * 0.36, S['free'], 'NK', 6.2, WHITE, anchor='c')
-    text(M + 1.0*mm + tw + 1.6*mm, by + bh / 2 - 6.3 * 0.36, S['perk'], 'NB', 6.3, INK)
+    tw = max(pdfmetrics.stringWidth(S[k], 'NK', 6.2) for k in ('free', 'addtag')) + 2.6*mm
+    bands = [(by, S['free'], S['perk'], RED, HexColor('#FFF4CC')),
+             (by + bh + BAND_GAP, S['addtag'], S['addtxt'], LOGO_NAVY, PANEL)]
+    for y0, tag, txt, col, fillc in bands:
+        if A.eco:
+            c.setStrokeColor(col); c.setLineWidth(0.5); c.roundRect(M, y0, W - 2 * M, bh, 1.4*mm, stroke=1, fill=0)
+            c.setLineWidth(0.6); c.roundRect(M + 1.0*mm, y0 + 0.8*mm, tw, bh - 1.6*mm, 0.9*mm, stroke=1, fill=0)
+            text(M + 1.0*mm + tw / 2, y0 + bh / 2 - 6.2 * 0.36, tag, 'NK', 6.2, col, anchor='c')
+        else:
+            c.setFillColor(fillc); c.roundRect(M, y0, W - 2 * M, bh, 1.4*mm, stroke=0, fill=1)
+            c.setFillColor(col); c.roundRect(M + 1.0*mm, y0 + 0.8*mm, tw, bh - 1.6*mm, 0.9*mm, stroke=0, fill=1)
+            text(M + 1.0*mm + tw / 2, y0 + bh / 2 - 6.2 * 0.36, tag, 'NK', 6.2, WHITE, anchor='c')
+        assert pdfmetrics.stringWidth(txt, 'NB', 6.3) <= W - 2 * M - tw - 3.6*mm, '帯の文が長すぎる: ' + txt
+        text(M + 1.0*mm + tw + 1.6*mm, y0 + bh / 2 - 6.3 * 0.36, txt, 'NB', 6.3, INK)
     # 4. 場所・時間・料金
     fs = 5.1; isz2 = 2.4*mm; yb = 3.9*mm
     parts = [(icon_pin, S['i_pin2']), (icon_clock, S['i_clock2']), (None, S['i_fee'])]

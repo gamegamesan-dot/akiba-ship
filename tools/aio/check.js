@@ -113,6 +113,9 @@ pages.forEach(p => {
   const p = read('partner/index.html');
   if (p.indexOf('追加の持ち込みは1回' + jp) < 0 || p.indexOf('(' + a + ' per extra drop-off)') < 0) E('partner/ の追加の持ち込みの料金が rates.js（' + a + '）と違う');
   if (read('faq/index.html').indexOf('Each extra drop-off costs ' + a) < 0) E('faq/ の追加の持ち込みの料金が rates.js（' + a + '）と違う（node tools/aio/build.js を実行）');
+  /* 印刷物の元（名刺チラシ・提案書）。直したら PDF も作り直す */
+  if (read('tools/card/gen_card.py').indexOf("'addtag': '+" + a + "'") < 0) E('名刺チラシ（tools/card/gen_card.py の addtag）の追加の持ち込みの料金が rates.js（' + a + '）と違う');
+  ['hotel', 'retail', 'cafe'].forEach(n => { if (read('tools/proposal/' + n + '.html').indexOf('追加の持ち込みは1回' + jp) < 0) E('提案書（tools/proposal/' + n + '.html）の追加の持ち込みの料金が rates.js（' + a + '）と違う'); });
 })();
 
 /* 共有用の画像 */
