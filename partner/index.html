@@ -258,30 +258,30 @@ p a{color:var(--air-blue)}
 <p class="en-only">Each flyer carries your own store number in the bottom right corner. When a customer shows the flyer (or a photo of it) at our counter, it counts as one use. We total them at the end of each month and pay by bank transfer on the 10th of the following month, with a statement of dates and counts.</p>
 
 <!-- ───────────────── お届けするチラシ ───────────────── -->
-<!-- 番号なしの汎用 PDF（flyer-a6.pdf）へのリンクは置かない（番号なしで印刷されると紹介を数えられないため）。 -->
+<!-- 名刺サイズ・両面のチラシ（card-*）。番号なしの PDF へのリンクは置かない（番号なしで印刷されると紹介を数えられないため）。見本は card-preview.png（表の下に裏）。 -->
 <h2><span class="ja-only">お届けするチラシ</span><span class="en-only">The flyer we send you</span></h2>
 <div class="flyer">
-  <img class="fimg" id="flyerImg" src="../assets/print/flyer-a6-preview.png" width="800" height="1128" alt="Omakase Ship のチラシ見本（A6・片面）">
+  <img class="fimg" id="flyerImg" src="../assets/print/card-preview.png" width="800" height="980" alt="Omakase Ship のチラシ見本（名刺サイズ・両面。上が表、下が裏）">
   <div class="ftxt">
     <div id="flyerGen">
-      <p class="ja-only">A6（はがきほど）・片面のチラシです。英語で、スーツケースに入らない荷物を箱にして送れることを、絵で伝えます。</p>
-      <p class="ja-only">実際にお送りするチラシには、右下にお店専用の番号（例：HT-01）が入ります。この番号で、ご紹介の回数を数えます。</p>
-      <p class="ja-only">必要な枚数を郵送でお送りします（送料は当方で負担します）。お店で印刷していただける場合は、A4 に4枚並べた PDF を、お店専用の番号入りでお送りします。</p>
-      <p class="en-only">An A6 (postcard-size), one-sided flyer in English. A simple drawing shows that what won't fit in a suitcase can be boxed and shipped home.</p>
-      <p class="en-only">The flyers we send carry your own store number in the bottom right corner (e.g. HT-01). This is how we count referrals.</p>
-      <p class="en-only">We post as many as you need, postage paid by us. If you'd rather print them yourself, we can send an A4 PDF with four flyers per page, with your store number on it.</p>
+      <p class="ja-only">名刺サイズ（91×55mm）・両面のチラシです。英語で、表はスーツケースに入らない荷物を箱にして送れることを絵で、裏は手書きの税関書類が使えなくなったことと、ご利用の流れを伝えます。</p>
+      <p class="ja-only">実際にお送りするチラシには、表の右下にお店専用の番号（例：HT-01）が入ります。この番号で、ご紹介の回数を数えます。</p>
+      <p class="ja-only">必要な枚数を郵送でお送りします（送料は当方で負担します）。お店で印刷していただける場合は、A4 1枚に5組並べた PDF（真ん中で折ると両面になります）を、お店専用の番号入りでお送りします。</p>
+      <p class="en-only">A business-card-size (91 × 55 mm), two-sided flyer in English. The front shows that what won't fit in a suitcase can be boxed and shipped home; the back explains that Japan Post no longer takes handwritten customs forms, and how to book.</p>
+      <p class="en-only">The flyers we send carry your own store number in the bottom right corner of the front (e.g. HT-01). This is how we count referrals.</p>
+      <p class="en-only">We post as many as you need, postage paid by us. If you'd rather print them yourself, we can send an A4 PDF with five sets per page (fold it in the middle for a two-sided card), with your store number on it.</p>
     </div>
     <!-- ?s=<コード> で開き、そのお店の PDF があるときだけ出す（下の script が番号と敬称を入れる）。 -->
     <div id="flyerOwn" class="off">
       <p class="ja-only"><span data-fl="hon"></span>専用のチラシ（番号 <b data-fl="code"></b>）をご用意しました。</p>
-      <p class="ja-only">A4 に4枚並べた PDF を印刷して切り分ければ、すぐにお使いいただけます。郵送をご希望の場合は、このページのメールアドレスか、お送りしたメールへのご返信でお知らせください（送料は当方で負担します）。</p>
+      <p class="ja-only">A4 1枚に5組並べた PDF を印刷し、真ん中で山折りして点線で切り分ければ、すぐにお使いいただけます。郵送をご希望の場合は、このページのメールアドレスか、お送りしたメールへのご返信でお知らせください（送料は当方で負担します）。</p>
       <p class="ja-only">お客様が受付でこのチラシ（またはスマホの画面）を見せた場合に、ご利用1回として数えます。初めてのご利用があったときに、紹介料のお振込先を伺うご連絡をいたします。</p>
       <p class="en-only">We've prepared a flyer just for <span data-fl="your"></span> (number <b data-fl="code"></b>).</p>
-      <p class="en-only">Print the A4 PDF (four flyers per page) and cut along the lines, and you can start right away. If you'd like us to post them instead, just reply to our email (postage paid by us).</p>
+      <p class="en-only">Print the A4 PDF (five sets per page), fold it in the middle and cut along the dashed lines, and you can start right away. If you'd like us to post them instead, just reply to our email (postage paid by us).</p>
       <p class="en-only">Each time a customer shows this flyer (or a photo of it) at our counter, it counts as one use. When the first one comes in, we'll contact you to ask where to send the referral fee.</p>
       <div class="fbtn">
-        <a id="flyerA4" href="#" target="_blank" rel="noopener"><span class="ja-only">印刷用（A4・4枚）PDF</span><span class="en-only">Print version (A4, 4 per page)</span></a>
-        <a id="flyerA6" class="sub" href="#" target="_blank" rel="noopener"><span class="ja-only">1枚（A6）PDF</span><span class="en-only">Single flyer (A6)</span></a>
+        <a id="flyerA4" href="#" target="_blank" rel="noopener"><span class="ja-only">印刷用（A4・5組）PDF</span><span class="en-only">Print version (A4, 5 sets per page)</span></a>
+        <a id="flyerA6" class="sub" href="#" target="_blank" rel="noopener"><span class="ja-only">1枚（表と裏）PDF</span><span class="en-only">Single card (front and back)</span></a>
       </div>
     </div>
   </div>
@@ -348,11 +348,11 @@ p a{color:var(--air-blue)}
   document.querySelectorAll('[data-type]').forEach(function(el){
     el.classList.toggle('off', !!type && el.getAttribute('data-type')!==type);
   });
-  // お店ごとの番号（?s=HT01 など）：そのお店の A4 の PDF があるときだけ、「お届けするチラシ」をそのお店専用の表示にする。
+  // お店ごとの番号（?s=HT01 など）：そのお店の A4 の PDF（card-<番号>-a4.pdf）があるときだけ、「お届けするチラシ」をそのお店専用の表示にする。
   //   番号の形が違う・PDF が無い（HEAD で確かめる）ときは、ふつうの表示のまま。言語を切り替えても URL は変えないのでこのまま。
   var sc=(new URLSearchParams(location.search).get('s')||'').toUpperCase();
   if(/^[A-Z]{2}\d{2,3}$/.test(sc) && window.fetch){
-    var dir='../assets/print/flyer-'+sc;
+    var dir='../assets/print/card-'+sc;
     fetch(dir+'-a4.pdf',{method:'HEAD',cache:'no-store'}).then(function(r){
       if(!r.ok) return;
       var hotel=sc.slice(0,2)==='HT', pretty=sc.slice(0,2)+'-'+sc.slice(2);
