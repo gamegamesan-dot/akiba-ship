@@ -61,6 +61,8 @@ function helpers(def) {
     fee: yen(R.handling),
     freeDays: R.freeDays,
     perDay: yen(R.perDay),
+    /* 追加の持ち込み（同じ予約の箱に、あとから足す）1回の料金 */
+    addOn: yen(must(R.addOn, 'addOn')),
     /* お買い物の重さ g（梱包前）→ 送料＋サービス料の合計 */
     total: (code, g) => yen(R.handling + quote(code, g).postage),
     /* お買い物の重さ g（梱包前）→ 送料だけ */
@@ -262,7 +264,7 @@ function buildLP(all) {
       areaServed: { '@type': 'Place', name: 'Akihabara, Tokyo, Japan' },
       description: stripTags(EN.lede) + ' Drop-off by appointment, ' + SITE.hours + '. Parcels go by Japan Post (small packet or EMS) or to your next hotel in Japan.',
       offers: { '@type': 'Offer', price: String(R.handling), priceCurrency: 'JPY', url: SITE.base + 'cost/',
-        description: 'Service fee per parcel, any box size: packing, the box, padding and the customs label. Postage is charged at cost. Storage is free for ' + R.freeDays + ' days, then ' + yen(R.perDay) + ' per day.' },
+        description: 'Service fee per parcel, any box size: packing, the box, padding and the customs label. Postage is charged at cost. Storage is free for ' + R.freeDays + ' days, then ' + yen(R.perDay) + ' per day. Adding more to the same box later costs ' + yen(must(R.addOn, 'addOn')) + ' per extra drop-off.' },
       availableChannel: { '@type': 'ServiceChannel', name: 'Booking form', serviceUrl: LP.formUrl } }
   ] };
   html = between(html, 'HEAD', [

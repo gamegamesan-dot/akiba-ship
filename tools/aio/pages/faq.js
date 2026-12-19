@@ -25,7 +25,7 @@ module.exports = {
         { q: 'How do I book?',
           a: `Fill in the short <a href="${h.formUrl}" data-book target="_blank" rel="noopener">booking form</a> with your destination, the rough size of your shopping, and the day and time you want to come. We email you the drop-off address and a link to prepay the ${h.fee} service fee. Your slot is confirmed once the fee is paid.` },
         { q: 'How much does it cost?',
-          a: `A ${h.fee} service fee per parcel, whatever the box size, plus Japan Post postage at cost. The fee covers packing, the box, padding and the customs label. For example, 1 kg of shopping costs ${h.total('US', 1000)} in total to the United States and ${h.total('GB', 1000)} to the UK, Canada or Australia. 5 kg costs ${h.total('US', 5000)} and ${h.total('GB', 5000)}. Parcels to the US also carry import duty. The <a href="${h.link('cost/')}">price calculator</a> gives the figure for your country and weight.` },
+          a: `A ${h.fee} service fee per parcel, whatever the box size, plus Japan Post postage at cost. The fee covers packing, the box, padding and the customs label. For example, 1 kg of shopping costs ${h.total('US', 1000)} in total to the United States and ${h.total('GB', 1000)} to the UK, Canada or Australia. 5 kg costs ${h.total('US', 5000)} and ${h.total('GB', 5000)}. Parcels to the US also carry import duty. Adding more to the same box later costs ${h.addOn} per extra drop-off. The <a href="${h.link('cost/')}">price calculator</a> gives the figure for your country and weight.` },
         /* 預け荷物との比較。「2万円」「5kg くらいまで」は比較ページ（pages/compare.js）と同じ前提。
            前提が今の料金と合わなくなると compare.js が作成を止めるので、そのときはここも直す。 */
         { q: 'Is it cheaper than paying my airline for an extra checked bag?',
@@ -60,6 +60,9 @@ module.exports = {
           a: `Your parcel travels as a Japan Post item in your own name, so compensation follows Japan Post's rules for the service used, and the claim is yours to make as the sender. We do not provide compensation of our own for loss or damage in the post. EMS covers actual loss up to ¥20,000 at no extra charge, and up to ¥2,000,000 if a higher value is declared when the parcel is posted, at ¥50 for each extra ¥20,000. Small packets are tracked, but they are not on Japan Post's list of items covered by its compensation scheme. If a parcel arrives damaged, report it straight away to the post office that delivered it, and keep the box and the packing.` },
         { q: 'Can I bring shopping from several stores?',
           a: `Yes. Bring it all together and we pack it into one box, or more than one if it is over the size or weight limit.` },
+        /* 追加の持ち込み（2026-12-20 に決めた決まり）。料金は rates.js の addOn。 */
+        { q: 'Can I add more shopping after my first drop-off?',
+          a: `Yes. Bring it in any time before you fly and we add it to the same box. Each extra drop-off costs ${h.addOn}. We weigh the box again and you pay only the extra postage. If it no longer fits in one box, the second box costs the usual ${h.fee}. Holding is free for the first ${h.freeDays} days and ${h.perDay} per day after that, counted from your first drop-off. To book an extra drop-off, reply to your booking confirmation email with the day and time. For a parcel going overseas, list the new items and what you paid. We make the customs label after your last drop-off, so tell us at the first one if more is coming.` },
         { q: 'Do I need to speak Japanese?',
           a: `No. Simple English or a translation app is fine.` },
         { q: 'Who runs Omakase Ship?',

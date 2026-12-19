@@ -86,6 +86,11 @@ pages.forEach(p => {
   if (desc.indexOf(yen(R.handling)) < 0) E('LP の説明文のサービス料が rates.js（' + yen(R.handling) + '）と合わない');
   if (en.s1b.indexOf(SITE.hours) < 0) E('site.js の受付時間が LP（s1b）と違う');
   if (en.s1b.indexOf(yen(R.handling)) < 0) E('LP（s1b）のサービス料が rates.js と違う');
+  /* 追加の持ち込みの料金（5言語とも rates.js の addOn と同じ額が入っているか） */
+  if (R.addOn == null) E('rates.js に addOn（追加の持ち込みの料金）がない');
+  else Object.keys(I18N).forEach(L => ['ship_add', 's4b'].forEach(k => {
+    if (String(I18N[L][k] || '').indexOf(yen(R.addOn)) < 0) E('LP（' + L + '.' + k + '）の追加の持ち込みの料金が rates.js（' + yen(R.addOn) + '）と違う');
+  }));
   if (html.indexOf('AIO:HEAD:START') < 0 || html.indexOf('AIO:GUIDES:START') < 0) E('LP の目印（AIO:…）がない');
 })();
 
@@ -98,6 +103,16 @@ pages.forEach(p => {
     const want = [500, 1000, 2000, 3000, 5000, 10000].map(g => String(R.handling + R.route(R.country(c[0]).zone, g, {}, { country: c[0] }).postage));
     if (got.join(',') !== want.join(',')) E('cost/ の表（' + c[1] + '）が rates.js と違う: ' + got.join(',') + ' ≠ ' + want.join(','));
   });
+})();
+
+/* 追加の持ち込みの料金（手で書いているページ：料金ページ・提携店ページ・FAQ） */
+(function () {
+  if (R.addOn == null) return;
+  const a = yen(R.addOn), jp = R.addOn.toLocaleString('en-US') + '円';
+  if (read('cost/index.html').indexOf('>' + a + '</span> per extra drop-off') < 0) E('cost/ の追加の持ち込みの料金が rates.js（' + a + '）と違う');
+  const p = read('partner/index.html');
+  if (p.indexOf('追加の持ち込みは1回' + jp) < 0 || p.indexOf('(' + a + ' per extra drop-off)') < 0) E('partner/ の追加の持ち込みの料金が rates.js（' + a + '）と違う');
+  if (read('faq/index.html').indexOf('Each extra drop-off costs ' + a) < 0) E('faq/ の追加の持ち込みの料金が rates.js（' + a + '）と違う（node tools/aio/build.js を実行）');
 })();
 
 /* 共有用の画像 */
