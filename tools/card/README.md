@@ -13,4 +13,6 @@ python tools/card/gen_card.py --eco --code HT01 --outdir out
 python tools/card/gen_card.py --eco --series PR --count 10 --outdir out
 ```
 
+QR は Python の qrcode 8.2 で作る（版が違うと、同じ URL でも QR の模様が変わる。2026-12-24 に 8.3.1 で違うことを確かめた）。
+
 番号の頭：HT＝ホテル・宿、CF＝カフェ、FG＝お店、PR＝人に配ってもらう分。

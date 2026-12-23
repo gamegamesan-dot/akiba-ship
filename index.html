@@ -115,6 +115,8 @@ select:focus,input:focus{outline:2px solid var(--navy);outline-offset:-1px;backg
 .pcvideo{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:3px;margin:0 0 16px}
 .pcbook{margin-top:16px}
 .btn.book.pcbook{padding-left:8px;padding-right:8px;font-size:16px}
+/* 12/24 下の「How it works」の予約ボタンも、日本語のときだけ同じ直し方（「drop-」「off」で割れないように）。ほかの4言語は変えない */
+html[lang="ja"] #btnBook{padding-left:8px;padding-right:8px;font-size:16px}
 .pcline{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ask{margin-top:14px;font-size:13px;color:var(--ink2)}
 .ask a{display:inline-block;margin:6px 10px 0 0;font-weight:700;color:var(--navy)}
