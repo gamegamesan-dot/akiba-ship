@@ -124,6 +124,7 @@ LP と `cost/` の金額には**入れていない**（小形包装物でも EMS
 |---|---|
 | `handling` / `freeDays` / `perDay` | 取扱手数料（¥1,950・梱包と箱を含む）・無料保管日数・超過分の1日保管料 |
 | `addOn` | 追加の持ち込み（同じ予約の箱に、あとから足す）1回の料金（¥500・2026-12-20）。LP の `ship_add`・`s4b`（5言語）、`cost/`、`partner/`、名刺チラシ（`tools/card/gen_card.py` の `addtag`）、提案書（`tools/proposal/*.html`）には文字で入っているので、変えたらそこも直す（`check.js` が確かめる）。FAQ は `build.js` が入れる。名刺チラシは `python tools/card/build_site.py`、提案書は `tools/proposal/build.ps1`（Windows）か `build-linux.sh`（Linux）で PDF を作り直す |
+| `priceCheckExtra` | 値段調べ（予約に3点まで含まれる）の追加1点の料金（¥500・2026-12-24）。`addOn`（追加の持ち込み）とは別。LP の `pc_note`（5言語）に文字で入っている。`pc_lede` の ¥1,950 は `handling`。FAQ は `build.js` が入れる（`check.js` が確かめる） |
 | `PACK_RATIO` / `PACK_MIN_ADD` | 課金重量 = `max(中身×1.3, 中身+200g)` |
 | `airPacketRates`（100g刻み） | 小形包装物（〜2kg）に使う送料表（国際エアパケットの表。旧称：国際eパケットライト／2026-06-01改称） |
 | `smallSize` | 小形包装物の大きさ（3辺の合計 90cm・いちばん長い辺 60cm） |

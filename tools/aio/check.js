@@ -91,6 +91,17 @@ pages.forEach(p => {
   else Object.keys(I18N).forEach(L => ['ship_add', 's4b'].forEach(k => {
     if (String(I18N[L][k] || '').indexOf(yen(R.addOn)) < 0) E('LP（' + L + '.' + k + '）の追加の持ち込みの料金が rates.js（' + yen(R.addOn) + '）と違う');
   }));
+  /* 3点までの値段調べ（2026-12-24）：¥1,950 は handling、追加1点は priceCheckExtra。使わない言い方も確かめる */
+  if (R.priceCheckExtra == null) E('rates.js に priceCheckExtra（値段調べの追加1点の料金）がない');
+  else Object.keys(I18N).forEach(L => {
+    if (String(I18N[L].pc_lede || '').indexOf(yen(R.handling)) < 0) E('LP（' + L + '.pc_lede）のチケットの額が rates.js の handling（' + yen(R.handling) + '）と違う');
+    if (String(I18N[L].pc_note || '').indexOf(yen(R.priceCheckExtra)) < 0) E('LP（' + L + '.pc_note）の追加1点の料金が rates.js の priceCheckExtra（' + yen(R.priceCheckExtra) + '）と違う');
+    const pc = Object.keys(I18N[L]).filter(k => /^pc_/.test(k)).map(k => I18N[L][k]).join(' ');
+    [/\bfree\b/i, /\bbonus\b/i, /\bgift\b/i, /無料/, /特典/, /プレゼント/, /最安/, /必ず見つかる/, /cheapest/i, /guarantee/i, /免費/, /免费/, /贈送/, /赠送/, /무료/, /사은품/, /최저가/].forEach(r => { if (r.test(pc)) E('LP（' + L + '）の値段調べに使わない言い方: ' + r); });
+  });
+  if (html.indexOf('id="btnBookPc"') < 0 || html.indexOf('$("btnBookPc").href = fu;') < 0) E('LP の値段調べの予約ボタン（btnBookPc）が予約のリンクと同じになっていない');
+  if (html.indexOf('preload="none"') < 0 || /<video[^>]*\bautoplay/.test(html)) E('LP の動画は preload="none"・自動再生なし');
+  ['assets/omakase_ship_lp_video.mp4', 'assets/omakase_ship_lp_video_poster.jpg'].forEach(f => { if (!fs.existsSync(path.join(ROOT, f))) E(f + ' がない（LP の値段調べの動画）'); });
   if (html.indexOf('AIO:HEAD:START') < 0 || html.indexOf('AIO:GUIDES:START') < 0) E('LP の目印（AIO:…）がない');
 })();
 
@@ -112,6 +123,7 @@ pages.forEach(p => {
   if (read('cost/index.html').indexOf('>' + a + '</span> per extra drop-off') < 0) E('cost/ の追加の持ち込みの料金が rates.js（' + a + '）と違う');
   const p = read('partner/index.html');
   if (p.indexOf('追加の持ち込みは1回' + jp) < 0 || p.indexOf('(' + a + ' per extra drop-off)') < 0) E('partner/ の追加の持ち込みの料金が rates.js（' + a + '）と違う');
+  if (R.priceCheckExtra != null && read('faq/index.html').indexOf('Extra items are ' + yen(R.priceCheckExtra) + ' each.') < 0) E('faq/ の値段調べの追加1点の料金が rates.js（' + yen(R.priceCheckExtra) + '）と違う（node tools/aio/build.js を実行）');
   if (read('faq/index.html').indexOf('Each extra drop-off costs ' + a) < 0) E('faq/ の追加の持ち込みの料金が rates.js（' + a + '）と違う（node tools/aio/build.js を実行）');
   /* 印刷物の元（名刺チラシ・提案書）。直したら PDF も作り直す */
   if (read('tools/card/gen_card.py').indexOf("'addtag': '+" + a + "'") < 0) E('名刺チラシ（tools/card/gen_card.py の addtag）の追加の持ち込みの料金が rates.js（' + a + '）と違う');

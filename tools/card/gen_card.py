@@ -41,7 +41,7 @@ S = {'hook': 'SUITCASE FULL?', 'sub': 'Ship the rest home.',
      'bok': 'We do it for you, in your name.', 'bbook': 'Book: scan the QR on the other side',
      'c_h1': 'Japan Post no longer takes', 'c_h2': 'handwritten customs forms.', 'c_red': 'We do it for you, in your name.',
      'c1s': 'Scan the QR · pick a time', 'c2s': 'Near Akihabara · by appt.', 'c3s': 'Packed · customs · tracking',
-     'c3t': 'We ship it', 'free': 'FREE', 'perk': 'Mt. Fuji guide ($8) with every booking',
+     'c3t': 'We ship it', 'free': '', 'perk': 'Every booking includes: price check for 3 items + Mt. Fuji guide',   # 2026-12-24 値段調べ（3点まで）。FREE・無料・特典は使わない（「含まれる」で統一）。タグの箱は無し
      'addtag': '+¥500', 'addtxt': 'Bought more? Add it to the same box before you fly',   # 追加の持ち込み（rates.js の addOn と同じ額）
      'i_pin2': 'Suehirocho Sta. 4 min', 'i_clock2': '9–12 · 13–21',
      'fnote': '点線＝切り取り線　／　中央の線＝山折り（印刷面が外側）　／　拡大縮小なし（100%）で印刷', 'fold': '山折り · Fold',
@@ -452,13 +452,22 @@ def backC():
             c.setStrokeColor(RED); c.setLineWidth(0.8); c.setLineCap(1); c.setLineJoin(1)
             p = c.beginPath(); p.moveTo(ax - 0.7*mm, ay + 1.1*mm); p.lineTo(ax + 0.5*mm, ay); p.lineTo(ax - 0.7*mm, ay - 1.1*mm)
             c.drawPath(p, stroke=1, fill=0)
-    # 3. 追加の持ち込み（+¥500）と、特典（富士山ガイド無料）。帯を2本、下から 特典・追加の持ち込み の順に重ねる
+    # 3. 追加の持ち込み（+¥500）と、予約に含まれるもの（値段調べ3点・富士山ガイド）。帯を2本、下から 含まれるもの・追加の持ち込み の順に重ねる
     bh = BAND_H
     by = 3.9*mm + 3.4*mm
-    tw = max(pdfmetrics.stringWidth(S[k], 'NK', 6.2) for k in ('free', 'addtag')) + 2.6*mm
+    tw = max(pdfmetrics.stringWidth(S[k], 'NK', 6.2) for k in ('free', 'addtag') if S[k]) + 2.6*mm
     bands = [(by, S['free'], S['perk'], RED, HexColor('#FFF4CC')),
              (by + bh + BAND_GAP, S['addtag'], S['addtxt'], LOGO_NAVY, PANEL)]
     for y0, tag, txt, col, fillc in bands:
+        if not tag:
+            # タグの箱が無い帯（2026-12-24 値段調べ＋富士山ガイド）：枠だけ描いて、文を左から
+            if A.eco:
+                c.setStrokeColor(col); c.setLineWidth(0.5); c.roundRect(M, y0, W - 2 * M, bh, 1.4*mm, stroke=1, fill=0)
+            else:
+                c.setFillColor(fillc); c.roundRect(M, y0, W - 2 * M, bh, 1.4*mm, stroke=0, fill=1)
+            assert pdfmetrics.stringWidth(txt, 'NB', 6.3) <= W - 2 * M - 3.2*mm, '帯の文が長すぎる: ' + txt
+            text(M + 1.6*mm, y0 + bh / 2 - 6.3 * 0.36, txt, 'NB', 6.3, INK)
+            continue
         if A.eco:
             c.setStrokeColor(col); c.setLineWidth(0.5); c.roundRect(M, y0, W - 2 * M, bh, 1.4*mm, stroke=1, fill=0)
             c.setLineWidth(0.6); c.roundRect(M + 1.0*mm, y0 + 0.8*mm, tw, bh - 1.6*mm, 0.9*mm, stroke=1, fill=0)

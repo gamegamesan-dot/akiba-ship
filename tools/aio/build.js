@@ -63,6 +63,8 @@ function helpers(def) {
     perDay: yen(R.perDay),
     /* 追加の持ち込み（同じ予約の箱に、あとから足す）1回の料金 */
     addOn: yen(must(R.addOn, 'addOn')),
+    /* 3点までの値段調べの追加1点の料金（addOn とは別・2026-12-24） */
+    priceCheckExtra: yen(must(R.priceCheckExtra, 'priceCheckExtra')),
     /* お買い物の重さ g（梱包前）→ 送料＋サービス料の合計 */
     total: (code, g) => yen(R.handling + quote(code, g).postage),
     /* お買い物の重さ g（梱包前）→ 送料だけ */
@@ -305,6 +307,7 @@ function buildLP(all) {
   html = fillById(html, 'dest', R.COUNTRIES.map(c => '<option value="' + c.code + '"' + (c.code === 'US' ? ' selected' : '') + '>' + esc(c.nameEn) + '</option>').join(''));
   html = setAttrById(html, 'btnBookHero', 'href', LP.formUrl);
   html = setAttrById(html, 'btnBook', 'href', LP.formUrl);
+  html = setAttrById(html, 'btnBookPc', 'href', LP.formUrl);
   html = setAttrById(html, 'btnMail', 'href', 'mailto:' + SITE.email);
   return html;
 }

@@ -110,6 +110,12 @@ select:focus,input:focus{outline:2px solid var(--navy);outline-offset:-1px;backg
 /* 予約（Google フォーム）がいちばん目立つボタン。質問の連絡先は小さく残す。 */
 .btn.book{background:var(--red);color:#fff;font-size:17px;padding:17px}
 .herobook{display:block;margin-top:16px;max-width:420px}
+/* 12/24 値段調べの節：動画はスマホの幅に収める（16:9） */
+.pclede{margin:0 0 12px;font-size:15px}
+.pcvideo{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:3px;margin:0 0 16px}
+.pcbook{margin-top:16px}
+.btn.book.pcbook{padding-left:8px;padding-right:8px;font-size:16px}
+.pcline{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .ask{margin-top:14px;font-size:13px;color:var(--ink2)}
 .ask a{display:inline-block;margin:6px 10px 0 0;font-weight:700;color:var(--navy)}
 .ask .mailAddr{display:inline-block;margin:6px 8px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;user-select:all;word-break:break-all}
@@ -163,6 +169,26 @@ footer .footlinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px}
 
 <div class="wrap">
 
+  <!-- 12/24（カジの依頼）3点までの値段調べ。¥1,950 は rates.js の handling、追加1点は priceCheckExtra（check.js が確かめる）。
+       free・bonus・gift・無料・特典・プレゼント・最安・必ず見つかる は使わない（「含まれる」で統一）。 -->
+  <section id="pricecheck">
+    <h2 data-i18n="pc_h">Not sure where to buy it? Ask us first.</h2>
+    <div class="card">
+      <p class="pclede" data-i18n="pc_lede">The same figure can cost very different prices from shop to shop. Book a drop-off, and your ¥1,950 ticket includes a price check for up to 3 items.</p>
+      <video class="pcvideo" controls playsinline preload="none" poster="./assets/omakase_ship_lp_video_poster.jpg" width="1280" height="720">
+        <source src="./assets/omakase_ship_lp_video.mp4" type="video/mp4">
+      </video>
+      <div class="step"><div class="stepno">1</div><div>
+        <h3 data-i18n="pc_s1t">Send a photo or a name</h3><p data-i18n="pc_s1b">Reply to our email after you buy your ticket, at least 5 days before you go shopping.</p></div></div>
+      <div class="step"><div class="stepno">2</div><div>
+        <h3 data-i18n="pc_s2t">We check the shops</h3><p data-i18n="pc_s2b">In Akihabara and online. We are in Akihabara almost every day.</p></div></div>
+      <div class="step"><div class="stepno">3</div><div>
+        <h3 data-i18n="pc_s3t">Shop with a plan</h3><p data-i18n="pc_s3b">You get the shops, prices, condition and stock, plus the one we would buy. Buy it yourself, bring it to us, and we ship it home.</p></div></div>
+      <a class="btn book pcbook" id="btnBookPc" href="https://docs.google.com/forms/d/e/1FAIpQLSeJqHE1Zn3QOHQhHUtQnI4l_mDOnMgi03iKkbGV1g6y1o3V2w/viewform" target="_blank" rel="noopener" data-i18n="btn_book">Book a drop-off</a>
+      <p class="small" style="margin:8px 0 0" data-i18n="pc_note">One price check per booking. Extra items ¥500 each. Prices and stock can change, and we may not find everything.</p>
+    </div>
+  </section>
+
   <section>
     <h2 data-i18n="ship_h">Two ways to send it home</h2>
     <div class="card">
@@ -170,6 +196,7 @@ footer .footlinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px}
         <tr><td data-i18n="ship_intl">International shipping</td><td class="r num" id="priceIntl">¥4,410〜</td></tr>
         <tr><td data-i18n="ship_hotel">Hotel delivery (within Japan)</td><td class="r num" id="priceHotel" style="white-space:normal">¥1,950 + postage<span class="small note">(varies by size and destination)</span></td></tr>
       </table>
+      <p style="margin:10px 0 0;font-weight:700"><a class="pcline" href="#pricecheck" data-i18n="pc_line">Still shopping? Your booking includes a price check for up to 3 items.</a></p>
       <p style="margin:10px 0 0;font-weight:700" data-i18n="ship_add">Bought more later? Add it to the same box for +¥500 per extra drop-off, any time before you fly.</p>
       <p class="small" style="margin:8px 0 0" data-i18n="ship_note">Often less hassle than paying your airline for an extra checked bag: nothing to drag to the airport, and nothing to haul home from the airport at the other end. You travel the rest of your trip hands-free. Small parcels are welcome too, and we can forward your shopping to your next hotel in Japan. Prices are starting points.</p>
     </div>
@@ -406,6 +433,16 @@ en:{
  ship_h:"Two ways to send it home", ship_intl:"International shipping", ship_hotel:"Hotel delivery (within Japan)", hotel_price:"{fee} + postage", hotel_price_note:"(varies by size and destination)",
  ship_note:"Often less hassle than paying your airline for an extra checked bag: nothing to drag to the airport, and nothing to haul home from the airport at the other end. You travel the rest of your trip hands-free. Small parcels are welcome too, and we can forward your shopping to your next hotel in Japan. Prices are starting points.",
  ship_add:"Bought more later? Add it to the same box for +¥500 per extra drop-off, any time before you fly.",
+ pc_h:"Not sure where to buy it? Ask us first.",
+ pc_lede:"The same figure can cost very different prices from shop to shop. Book a drop-off, and your ¥1,950 ticket includes a price check for up to 3 items.",
+ pc_s1t:"Send a photo or a name",
+ pc_s1b:"Reply to our email after you buy your ticket, at least 5 days before you go shopping.",
+ pc_s2t:"We check the shops",
+ pc_s2b:"In Akihabara and online. We are in Akihabara almost every day.",
+ pc_s3t:"Shop with a plan",
+ pc_s3b:"You get the shops, prices, condition and stock, plus the one we would buy. Buy it yourself, bring it to us, and we ship it home.",
+ pc_note:"One price check per booking. Extra items ¥500 each. Prices and stock can change, and we may not find everything.",
+ pc_line:"Still shopping? Your booking includes a price check for up to 3 items.",
  how_h:"How it works",
  where_h:"Where to drop off", where_lead:"Between Akihabara and Okachimachi — a few minutes' walk north of Electric Town.", where_st1:"Suehirocho Station (Ginza Line)", where_m1:"4 min walk", where_st2:"Naka-Okachimachi Station (Hibiya Line)", where_m2:"6 min walk", where_st3:"Okachimachi Station (JR)", where_m3:"7 min walk", where_st4:"Akihabara Station (JR)", where_m4:"8 min walk", where_note:"Our drop-off point is a private residence, so we send the exact address (building and room) by email once your booking is confirmed — just like Airbnb. The map shows the approximate area only.",
  s1t:"Book a drop-off", s1b:"Fill in a short form with your destination and the size of your haul. We email you the drop-off address and a link to prepay the ¥1,950 service fee; your slot is confirmed once it is paid. Drop-off hours: 9:00–12:00 and 13:00–21:00, by appointment.",
@@ -450,6 +487,16 @@ en:{
  ship_h:"兩種寄回家的方式", ship_intl:"國際寄送", ship_hotel:"飯店配送（日本國內）", hotel_price:"{fee}＋運費", hotel_price_note:"（依尺寸與寄送地點而異）",
  ship_note:"比起向航空公司加購託運行李，通常更省事——不用拖著大箱子去機場，回國後也不用從機場搬回家。接下來的行程可以空手輕鬆玩。小件包裹同樣歡迎，也可以轉送到你在日本的下一間飯店。顯示為起始價。",
  ship_add:"之後又買了？出境前隨時可以追加到同一箱，每追加一次 +¥500。",
+ pc_h:"不知道去哪裡買？先問問我們。",
+ pc_lede:"同一款公仔，不同店家的價格可能相差很多。預約後，¥1,950 的票券就包含最多 3 件商品的查價服務。",
+ pc_s1t:"傳照片或商品名稱",
+ pc_s1b:"購票後，請在去逛街的至少 5 天前回覆我們的電子郵件。",
+ pc_s2t:"我們幫您查店家",
+ pc_s2b:"查詢秋葉原的店家和網路。我們幾乎每天都在秋葉原。",
+ pc_s3t:"有計畫地去買",
+ pc_s3b:"我們會告訴您店家、價格、狀態和庫存，以及我們會選哪一個。您自己購買後帶來給我們，我們幫您寄回家。",
+ pc_note:"每次預約可查價一次。追加商品每件 ¥500。價格和庫存可能變動，也可能有找不到的商品。",
+ pc_line:"還在逛街嗎？預約即包含最多 3 件商品的查價服務。",
  how_h:"服務流程",
  where_h:"交件地點", where_lead:"位於秋葉原與御徒町之間，從電器街往北步行幾分鐘即可到達。", where_st1:"末廣町站（銀座線）", where_m1:"步行 4 分鐘", where_st2:"仲御徒町站（日比谷線）", where_m2:"步行 6 分鐘", where_st3:"御徒町站（JR）", where_m3:"步行 7 分鐘", where_st4:"秋葉原站（JR）", where_m4:"步行 8 分鐘", where_note:"交件地點為私人住宅，因此預約確認後才會以電子郵件告知詳細地址（大樓名稱與房號），與 Airbnb 相同。地圖僅顯示大致範圍。",
  s1t:"預約交件", s1b:"填寫簡短表單（寄送國家與物品大小）。我們會以電子郵件寄上交件地址與 ¥1,950 服務費的付款連結，付款後預約即確定。收件時間：9:00–12:00、13:00–21:00（需預約）。",
@@ -494,6 +541,16 @@ en:{
  ship_h:"两种寄回家的方式", ship_intl:"国际寄送", ship_hotel:"酒店配送（日本国内）", hotel_price:"{fee}＋运费", hotel_price_note:"（因尺寸和寄送地点而异）",
  ship_note:"比起向航空公司加购托运行李，通常更省事——不用拖着大箱子去机场，回国后也不用从机场搬回家。接下来的行程可以轻装出行。小件包裹同样欢迎，也可以转送到你在日本的下一家酒店。显示为起始价。",
  ship_add:"之后又买了？出境前随时可以追加到同一箱，每追加一次 +¥500。",
+ pc_h:"不知道去哪里买？先问问我们。",
+ pc_lede:"同一款手办，不同店铺的价格可能相差很多。预约后，¥1,950 的票券就包含最多 3 件商品的查价服务。",
+ pc_s1t:"发照片或商品名称",
+ pc_s1b:"购票后，请在去购物的至少 5 天前回复我们的邮件。",
+ pc_s2t:"我们帮您查店铺",
+ pc_s2b:"查询秋叶原的店铺和网络。我们几乎每天都在秋叶原。",
+ pc_s3t:"有计划地去买",
+ pc_s3b:"我们会告诉您店铺、价格、状态和库存，以及我们会选哪一个。您自己购买后带来给我们，我们帮您寄回家。",
+ pc_note:"每次预约可查价一次。追加商品每件 ¥500。价格和库存可能变动，也可能有找不到的商品。",
+ pc_line:"还在购物吗？预约即包含最多 3 件商品的查价服务。",
  how_h:"服务流程",
  where_h:"交件地点", where_lead:"位于秋叶原与御徒町之间，从电器街往北步行几分钟即可到达。", where_st1:"末广町站（银座线）", where_m1:"步行 4 分钟", where_st2:"仲御徒町站（日比谷线）", where_m2:"步行 6 分钟", where_st3:"御徒町站（JR）", where_m3:"步行 7 分钟", where_st4:"秋叶原站（JR）", where_m4:"步行 8 分钟", where_note:"交件地点为私人住宅，因此预约确认后才会通过电子邮件告知详细地址（楼名和房号），与 Airbnb 相同。地图仅显示大致范围。",
  s1t:"预约交件", s1b:"填写简短表单（寄送国家与物品大小）。我们会通过电子邮件发送交件地址和 ¥1,950 服务费的付款链接，付款后预约即确定。收件时间：9:00–12:00、13:00–21:00（需预约）。",
@@ -538,6 +595,16 @@ ko:{
  ship_h:"집으로 보내는 두 가지 방법", ship_intl:"해외 배송", ship_hotel:"호텔 배송(일본 국내)", hotel_price:"{fee}＋배송비", hotel_price_note:"(크기와 배송지에 따라 다름)",
  ship_note:"항공사에 추가 위탁 수하물 요금을 내는 것보다 대개 간편합니다. 큰 짐을 공항까지 끌고 갈 필요도, 도착한 공항에서 집까지 들고 갈 필요도 없습니다. 남은 여행은 빈손으로 즐기세요. 작은 소포도 받으며, 일본 내 다음 호텔로 보내 드릴 수도 있습니다. 표시는 시작 가격입니다.",
  ship_add:"나중에 더 사셨나요? 출국 전이라면 언제든 같은 상자에 추가할 수 있습니다. 추가 접수 1회 +¥500.",
+ pc_h:"어디서 살지 고민되시나요? 먼저 물어보세요.",
+ pc_lede:"같은 피규어라도 매장에 따라 가격이 크게 다를 수 있습니다. 예약하시면 ¥1,950 티켓에 최대 3개 상품의 가격 조사가 포함됩니다.",
+ pc_s1t:"사진이나 상품명을 보내 주세요",
+ pc_s1b:"티켓을 구매한 뒤, 쇼핑하기 최소 5일 전까지 저희 이메일에 답장해 주세요.",
+ pc_s2t:"저희가 매장을 확인합니다",
+ pc_s2b:"아키하바라 매장과 온라인을 조사합니다. 저희는 거의 매일 아키하바라에 있습니다.",
+ pc_s3t:"계획을 세우고 쇼핑하세요",
+ pc_s3b:"매장, 가격, 상태, 재고와 함께 저희라면 어떤 것을 살지 알려 드립니다. 직접 구매해서 가져오시면 집까지 보내 드립니다.",
+ pc_note:"가격 조사는 예약당 1회입니다. 추가 상품은 1개당 ¥500입니다. 가격과 재고는 바뀔 수 있으며, 찾지 못하는 상품도 있을 수 있습니다.",
+ pc_line:"아직 쇼핑 중이신가요? 예약에는 최대 3개 상품의 가격 조사가 포함됩니다.",
  how_h:"이용 방법",
  where_h:"맡기는 장소", where_lead:"아키하바라와 오카치마치 사이, 전자상가에서 북쪽으로 걸어서 몇 분 거리입니다.", where_st1:"스에히로초역 (긴자선)", where_m1:"도보 4분", where_st2:"나카오카치마치역 (히비야선)", where_m2:"도보 6분", where_st3:"오카치마치역 (JR)", where_m3:"도보 7분", where_st4:"아키하바라역 (JR)", where_m4:"도보 8분", where_note:"맡기는 장소가 개인 주택이라서, 정확한 주소(건물명·호실)는 예약이 확정된 뒤 이메일로 알려 드립니다(Airbnb와 같은 방식). 지도는 대략적인 위치만 보여 줍니다.",
  s1t:"맡기기 예약", s1b:"배송 국가와 짐의 크기를 짧은 양식에 입력해 주세요. 맡기실 주소와 서비스 요금 ¥1,950 결제 링크를 이메일로 보내 드리며, 결제가 끝나면 예약이 확정됩니다. 접수 시간: 9:00–12:00, 13:00–21:00(예약제).",
@@ -582,6 +649,16 @@ ja:{
  ship_h:"2つの送り方", ship_intl:"海外発送", ship_hotel:"ホテル配送（日本国内）", hotel_price:"{fee}＋送料", hotel_price_note:"（サイズと届け先で変わります）",
  ship_note:"航空会社に追加の預け荷物の料金を払うより手間がかからないことが多く、大きな荷物を空港まで運ぶ必要も、到着した空港から家まで持ち帰る必要もありません。残りの旅行を手ぶらで楽しめます。小さな荷物もお受けしますし、日本国内の次のホテルへお届けすることもできます。表示は最低料金です。",
  ship_add:"あとから買い足した品も、同じ箱に追加できます。追加の持ち込みは1回 +¥500、出国の前までいつでも。",
+ pc_h:"どこで買うか迷ったら、先に聞いてください。",
+ pc_lede:"同じフィギュアでも、お店によって値段が大きく違うことがあります。予約すると、¥1,950 のチケットに3点までの値段調べが含まれます。",
+ pc_s1t:"写真か名前を送る",
+ pc_s1b:"チケットを買ったあと、買い物の5日前までに、メールへの返信で送ってください。",
+ pc_s2t:"お店を調べます",
+ pc_s2b:"秋葉原のお店とネットを調べます。秋葉原にはほぼ毎日います。",
+ pc_s3t:"決めてから買いに行く",
+ pc_s3b:"お店・値段・状態・在庫と、私たちならどれを買うかをお知らせします。ご自分で買って持ち込んでいただければ、ご自宅まで送ります。",
+ pc_note:"値段調べは1回の予約につき1回です。追加は1点 ¥500。値段と在庫は変わることがあり、見つからないこともあります。",
+ pc_line:"まだ買い物の途中ですか？予約には、3点までの値段調べが含まれます。",
  how_h:"ご利用の流れ",
  where_h:"お預かりの場所", where_lead:"秋葉原と御徒町のあいだ、電気街から北へ歩いて数分のところです。", where_st1:"末広町駅（銀座線）", where_m1:"徒歩4分", where_st2:"仲御徒町駅（日比谷線）", where_m2:"徒歩6分", where_st3:"御徒町駅（JR）", where_m3:"徒歩7分", where_st4:"秋葉原駅（JR）", where_m4:"徒歩8分", where_note:"受付は個人の住まいのため、正確な住所（建物名・部屋番号）は予約が確定したあとにメールでお知らせします（Airbnb と同じ方式です）。地図はおおよその場所だけを示しています。",
  s1t:"預け入れを予約", s1b:"送り先の国と荷物の大きさを短いフォームに入れてください。預け入れ場所の住所と、サービス料 ¥1,950 の支払いリンクをメールでお送りします。お支払いで予約が確定します。受付時間は 9:00〜12:00 と 13:00〜21:00（予約制）です。",
@@ -734,6 +811,7 @@ function buildLinks(total, q, packed){
   var fu=formUrl();
   $("btnBook").href = fu;
   $("btnBookHero").href = fu;
+  $("btnBookPc").href = fu;
   $("btnMail").href= "mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Shipping quote request")+"&body="+enc;
 }
 

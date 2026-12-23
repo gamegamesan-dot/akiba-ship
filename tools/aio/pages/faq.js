@@ -63,6 +63,10 @@ module.exports = {
         /* 追加の持ち込み（2026-12-20 に決めた決まり）。料金は rates.js の addOn。 */
         { q: 'Can I add more shopping after my first drop-off?',
           a: `Yes. Bring it in any time before you fly and we add it to the same box. Each extra drop-off costs ${h.addOn}. We weigh the box again and you pay only the extra postage. If it no longer fits in one box, the second box costs the usual ${h.fee}. Holding is free for the first ${h.freeDays} days and ${h.perDay} per day after that, counted from your first drop-off. To book an extra drop-off, reply to your booking confirmation email with the day and time. For a parcel going overseas, list the new items and what you paid. We make the customs label after your last drop-off, so tell us at the first one if more is coming.` },
+        /* 3点までの値段調べ（2026-12-24）。¥1,950 は handling、追加1点は rates.js の priceCheckExtra。
+           free・bonus・gift・最安・必ず見つかる は使わない（「含まれる」で統一）。 */
+        { q: 'Can you help me find a figure or game in Akihabara?',
+          a: `Yes. Your ${h.fee} ticket includes a price check for up to 3 items. Send us photos or names at least 5 days before you go shopping, and we email you the shops, prices, condition and stock we find. You buy the items yourself. Extra items are ${h.priceCheckExtra} each.` },
         { q: 'Do I need to speak Japanese?',
           a: `No. Simple English or a translation app is fine.` },
         { q: 'Who runs Omakase Ship?',
