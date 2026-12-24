@@ -102,6 +102,9 @@ pages.forEach(p => {
   if (html.indexOf('id="btnBookPc"') < 0 || html.indexOf('$("btnBookPc").href = fu;') < 0) E('LP の値段調べの予約ボタン（btnBookPc）が予約のリンクと同じになっていない');
   if (html.indexOf('preload="none"') < 0 || /<video[^>]*\bautoplay/.test(html)) E('LP の動画は preload="none"・自動再生なし');
   ['assets/omakase_ship_lp_video.mp4', 'assets/omakase_ship_lp_video_poster.jpg'].forEach(f => { if (!fs.existsSync(path.join(ROOT, f))) E(f + ' がない（LP の値段調べの動画）'); });
+  /* 流れの動画（LP の先頭・2026-12-24） */
+  ['assets/omakase_ship_how_it_works.mp4', 'assets/omakase_ship_how_it_works_poster.jpg'].forEach(f => { if (!fs.existsSync(path.join(ROOT, f))) E(f + ' がない（LP の流れの動画）'); });
+  if (html.indexOf('id="btnBookVid"') < 0 || html.indexOf('$("btnBookVid").href = fu;') < 0) E('LP の動画の下の予約ボタン（btnBookVid）が予約のリンクと同じになっていない');
   if (html.indexOf('AIO:HEAD:START') < 0 || html.indexOf('AIO:GUIDES:START') < 0) E('LP の目印（AIO:…）がない');
 })();
 

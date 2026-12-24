@@ -15,6 +15,7 @@ module.exports = {
   // ページに出す日付。内容（制度・料金）を見直した日に合わせて変える。
   publishedISO: '2026-12-16',
   updatedISO: '2026-12-20',
+  lpUpdatedISO: '2026-12-24',                               // LP（index.html）だけを直した日（sitemap.xml に出す）
   updatedText: 'December 2026',
 
   // 受付時間（LP の s1b と同じ文字。check.js が LP と合っているか確かめる）

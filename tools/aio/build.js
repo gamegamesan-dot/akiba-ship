@@ -267,7 +267,12 @@ function buildLP(all) {
       description: stripTags(EN.lede) + ' Drop-off by appointment, ' + SITE.hours + '. Parcels go by Japan Post (small packet or EMS) or to your next hotel in Japan.',
       offers: { '@type': 'Offer', price: String(R.handling), priceCurrency: 'JPY', url: SITE.base + 'cost/',
         description: 'Service fee per parcel, any box size: packing, the box, padding and the customs label. Postage is charged at cost. Storage is free for ' + R.freeDays + ' days, then ' + yen(R.perDay) + ' per day. Adding more to the same box later costs ' + yen(must(R.addOn, 'addOn')) + ' per extra drop-off.' },
-      availableChannel: { '@type': 'ServiceChannel', name: 'Booking form', serviceUrl: LP.formUrl } }
+      availableChannel: { '@type': 'ServiceChannel', name: 'Booking form', serviceUrl: LP.formUrl } },
+    /* 流れの動画（LP の先頭・2026-12-24） */
+    { '@type': 'VideoObject', '@id': SITE.base + '#video', name: 'How Omakase Ship works: ship your Akihabara shopping home from Tokyo',
+      description: 'Book online, drop your shopping off near Akihabara Station, and we pack it, do the customs form and ship it home with tracking. Every booking includes a price check for up to 3 items and our Mt. Fuji guide.',
+      thumbnailUrl: SITE.base + 'assets/omakase_ship_how_it_works_poster.jpg', contentUrl: SITE.base + 'assets/omakase_ship_how_it_works.mp4',
+      uploadDate: '2026-12-24T12:00:00+09:00', duration: 'PT1M39S', inLanguage: 'en', publisher: { '@id': SITE.base + '#org' } }
   ] };
   html = between(html, 'HEAD', [
     '<link rel="canonical" href="' + SITE.base + '">',
@@ -308,6 +313,7 @@ function buildLP(all) {
   html = setAttrById(html, 'btnBookHero', 'href', LP.formUrl);
   html = setAttrById(html, 'btnBook', 'href', LP.formUrl);
   html = setAttrById(html, 'btnBookPc', 'href', LP.formUrl);
+  html = setAttrById(html, 'btnBookVid', 'href', LP.formUrl);
   html = setAttrById(html, 'btnMail', 'href', 'mailto:' + SITE.email);
   return html;
 }
@@ -318,7 +324,7 @@ function gitDate(p) {
   catch (e) { return SITE.updatedISO; }
 }
 function sitemap(all) {
-  const rows = [['', SITE.updatedISO], ['cost/', gitDate('cost/index.html')]]
+  const rows = [['', SITE.lpUpdatedISO || SITE.updatedISO], ['cost/', gitDate('cost/index.html')]]
     .concat(all.map(x => [x.def.path, SITE.updatedISO]))
     .concat([['partner/', gitDate('partner/index.html')]]);
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
